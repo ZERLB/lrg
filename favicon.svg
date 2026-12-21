@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1a1916"/>
+  <rect y="56" width="64" height="8" fill="#b23a1a"/>
+  <text x="32" y="40" text-anchor="middle" font-family="'IBM Plex Serif', Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" letter-spacing="0.5" fill="#f3f1ec">LRG</text>
+</svg>

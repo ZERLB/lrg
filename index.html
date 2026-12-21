@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LRG · Desarrollo, hosting e infraestructura</title>
+<meta name="description" content="Páginas web, sistemas a la medida, CRM, tiendas en línea, puntos de venta, asistentes con inteligencia artificial, hosting, servidores y redes. Una sola persona de principio a fin.">
+<link rel="canonical" href="https://zerlb.github.io/lrg/">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/plex-serif-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LRG">
+<meta property="og:title" content="LRG · Desarrollo, hosting e infraestructura">
+<meta property="og:description" content="Páginas web, sistemas a la medida, CRM, tiendas en línea, puntos de venta, asistentes con inteligencia artificial, hosting, servidores y redes. Una sola persona de principio a fin.">
+<meta property="og:url" content="https://zerlb.github.io/lrg/">
+<meta property="og:image" content="https://zerlb.github.io/lrg/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LRG · Desarrollo sistemas para negocios y me encargo de que sigan funcionando.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* LRG · diseño de hoja impresa: papel, tinta y un solo acento. */
+@font-face {
+  font-family: "LRG Serif";
+  src: url("fonts/plex-serif-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "LRG Serif";
+  src: url("fonts/plex-serif-500i.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "LRG Serif";
+  src: url("fonts/plex-serif-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "LRG Sans";
+  src: url("fonts/plex-sans-var.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "LRG Mono";
+  src: url("fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f1ec, #151412);
+  --paper-2: light-dark(#ebe7df, #1b1a17);
+  --card: light-dark(#faf9f6, #201f1c);
+  --ink: light-dark(#1a1916, #ebe7df);
+  --ink-2: light-dark(#33312c, #d3cec4);
+  --muted: light-dark(#625e56, #a39e94);
+  --rule: light-dark(#cdc7bb, #3b3934);
+  --rule-soft: light-dark(#dfdad0, #2c2a26);
+  --accent: light-dark(#b23a1a, #ff7d55);
+  --ok: light-dark(#2f6b3a, #7fcf8e);
+  --warn: light-dark(#8a5a00, #e7b65a);
+  --danger: light-dark(#b3261e, #ff8f85);
+  --serif: "LRG Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --sans: "LRG Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "LRG Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --container: 78rem;
+  --header-h: 3.75rem;
+  accent-color: var(--accent);
+  scrollbar-color: var(--rule) var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1.25rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  overflow-x: clip;
+}
+
+svg { display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol, dl, dd, figure { margin: 0; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { inset-block-start: 1rem; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sep { color: var(--rule); }
+
+/* Botones y enlaces */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.98rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-sm { min-height: 2.35rem; padding: 0.4rem 0.85rem; font-size: 0.9rem; }
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+.link-arrow:hover { color: var(--accent); text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .link-arrow { transition: color 0.15s, background-color 0.15s, border-color 0.15s, text-decoration-color 0.15s; }
+}
+
+/* Encabezado y navegación */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-block-end: 1px solid var(--rule);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--header-h);
+}
+.header-inner > * { flex-shrink: 0; white-space: nowrap; }
+
+.brand { display: inline-flex; align-items: baseline; gap: 0.85rem; text-decoration: none; }
+.brand-word { font: 600 1.5rem/1 var(--serif); letter-spacing: 0.02em; }
+.brand-tag { display: none; color: var(--muted); font: 400 0.76rem/1 var(--mono); }
+@media (min-width: 86rem) { .brand-tag { display: inline; } }
+
+.site-nav { margin-inline-start: auto; }
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.9rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: calc(var(--header-h) + 0.25rem);
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 19rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+  margin-block-start: 0.5rem;
+  overflow: auto;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.site-menu li + li { border-block-start: 1px solid var(--rule-soft); }
+.site-menu a { display: flex; padding: 0.75rem 1rem; font-weight: 600; text-decoration: none; }
+.site-menu a:hover { color: var(--accent); }
+.site-menu a[aria-current="true"] { color: var(--accent); }
+
+.site-header.is-wide .menu-button { display: none; }
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.site-header.is-wide .site-menu::backdrop { display: none; }
+.site-header.is-wide .site-menu li + li { border: 0; }
+.site-header.is-wide .site-menu a { padding: 0.5rem 0.6rem; color: var(--ink-2); font-size: 0.93rem; font-weight: 500; }
+.site-header.is-wide .site-menu a:hover { color: var(--accent); }
+.site-header.is-wide .site-menu a[aria-current="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+.is-measuring * { transition: none !important; }
+@supports not selector(:popover-open) {
+  .site-header:not(.is-wide) .site-menu:not(.is-open) { display: none; }
+}
+
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.lang-toggle {
+  min-width: 2.6rem;
+  min-height: 2.35rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 0.82rem/1 var(--mono);
+  cursor: pointer;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 26rem) { .header-cta { display: none; } }
+
+/* Portada */
+.hero { padding-block: clamp(2.75rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+.kicker { margin-block-end: 1.4rem; color: var(--muted); font: 400 0.82rem/1.4 var(--mono); }
+.hero h1 {
+  max-inline-size: 21ch;
+  font: 500 clamp(2.2rem, 1.15rem + 4.3vw, 4.7rem)/1.06 var(--serif);
+  letter-spacing: -0.018em;
+}
+.hero-grid { display: grid; gap: 2.5rem; margin-block-start: clamp(2rem, 4vw, 3.25rem); }
+@media (min-width: 62rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr); gap: 4.5rem; align-items: start; }
+}
+.lead { max-inline-size: 38rem; color: var(--ink-2); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.27rem); line-height: 1.55; }
+.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; margin-block-start: 2rem; }
+
+.index { border-block-start: 2px solid var(--ink); }
+.index-h { padding-block: 0.85rem 0.55rem; color: var(--muted); font: 400 0.8rem/1 var(--mono); }
+.index ol { margin: 0; padding: 0; list-style: none; }
+.index a {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.6rem;
+  border-block-start: 1px solid var(--rule);
+  text-decoration: none;
+}
+.index .n, .index .c { color: var(--muted); font: 400 0.8rem/1 var(--mono); }
+.index .t { font-weight: 600; }
+.index a:hover .t { color: var(--accent); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--rule);
+}
+.facts li { padding: 1.1rem 0.75rem 1.15rem 0; }
+.facts li + li { padding-inline-start: 1rem; border-inline-start: 1px solid var(--rule); }
+.facts strong { display: block; font: 500 clamp(1.55rem, 1.15rem + 1.5vw, 2.35rem)/1 var(--serif); }
+.facts span { display: block; margin-block-start: 0.45rem; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+
+/* Secciones */
+.section { padding-block: clamp(3.25rem, 7vw, 6rem); border-block-start: 1px solid var(--rule); }
+.section-alt { background: var(--paper-2); }
+.sec-grid { display: grid; gap: 1.75rem 3.5rem; }
+@media (min-width: 62rem) {
+  .sec-grid { grid-template-columns: 15rem minmax(0, 1fr); }
+  .sec-head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+}
+.sec-n { margin-block-end: 0.85rem; color: var(--accent); font: 400 0.82rem/1 var(--mono); }
+.sec-head h2 { font: 500 clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem)/1.08 var(--serif); letter-spacing: -0.012em; }
+.sec-lead { max-inline-size: 34rem; margin-block-start: 0.9rem; color: var(--muted); font-size: 0.98rem; }
+.sec-body { min-width: 0; }
+
+.dash { margin: 0; padding: 0; list-style: none; }
+.dash li { position: relative; padding-inline-start: 1.2rem; }
+.dash li + li { margin-block-start: 0.35rem; }
+.dash li::before { content: "–"; position: absolute; inset-inline-start: 0; color: var(--accent); }
+
+/* Servicios */
+.areas { display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
+.area-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block-end: 0.7rem;
+  border-block-end: 2px solid var(--ink);
+  font: 500 1.4rem/1.2 var(--serif);
+}
+.area-n, .area-c { color: var(--muted); font: 400 0.8rem/1 var(--mono); }
+.area-c { margin-inline-start: auto; }
+.svc-list { display: grid; column-gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) { .svc-list { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
+.svc { padding-block: 1rem 1.1rem; border-block-end: 1px solid var(--rule); }
+.svc h4 { font: 600 1.02rem/1.3 var(--sans); }
+.svc > p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.svc > .svc-tags { margin-block-start: 0.5rem; color: var(--ink-2); font: 400 0.76rem/1.45 var(--mono); }
+@media (max-width: 39.99rem) { .svc > .svc-tags { display: none; } }
+
+/* CRM */
+.features { columns: 2 15rem; column-gap: 2rem; margin-block-end: 2rem; }
+.features li { break-inside: avoid; padding-block: 0.15rem; }
+.mock { margin-block-start: 2.75rem; container-type: inline-size; }
+.mock-frame { border: 1px solid var(--ink); background: var(--card); }
+.mock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0.8rem 1rem;
+  border-block-end: 1px solid var(--rule);
+}
+.mock-title { font-weight: 600; }
+.mock-kpi { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; color: var(--muted); font: 400 0.76rem/1.5 var(--mono); }
+.mock-kpi b { color: var(--ink); font-weight: 400; }
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+@container (min-width: 36rem) { .board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.col { min-width: 0; padding: 0.75rem; background: var(--card); }
+.col-h { display: flex; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.15rem; color: var(--muted); font: 400 0.74rem/1.3 var(--mono); }
+.col-h i { display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.4rem; background: var(--c); }
+.deal { display: grid; gap: 0.1rem; margin-block-start: 0.45rem; padding: 0.5rem 0.6rem; border: 1px solid var(--rule); background: var(--paper); font-size: 0.75rem; }
+.deal b { font-size: 0.84rem; font-weight: 600; line-height: 1.25; }
+.deal span { color: var(--muted); }
+.deal em { font: 400 0.78rem/1.3 var(--mono); font-style: normal; }
+.meter { padding: 0.8rem 1rem 0.95rem; border-block-start: 1px solid var(--rule); }
+.meter-row { display: flex; justify-content: space-between; margin-block-end: 0.5rem; color: var(--muted); font: 400 0.76rem/1 var(--mono); }
+.meter-bar { height: 0.4rem; background: var(--rule-soft); }
+.meter-bar i { display: block; width: 80%; height: 100%; background: var(--ink); }
+.mock figcaption { margin-block-start: 0.65rem; color: var(--muted); font: italic 500 0.92rem/1.45 var(--serif); }
+
+/* Hosting */
+.plans { display: grid; border-block-start: 2px solid var(--ink); }
+@media (min-width: 50rem) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plan { display: flex; flex-direction: column; gap: 0.55rem; padding-block: 1.3rem 1.5rem; border-block-end: 1px solid var(--rule); }
+@media (min-width: 50rem) {
+  .plan { padding-inline: 1.4rem; border-block-end: 0; }
+  .plan:first-child { padding-inline-start: 0; }
+  .plan:last-child { padding-inline-end: 0; }
+  .plan + .plan { border-inline-start: 1px solid var(--rule); }
+}
+.plan h3 { font: 500 1.45rem/1.15 var(--serif); }
+.plan-for { color: var(--muted); font-size: 0.95rem; }
+.plan-plus { margin-block-start: 0.3rem; color: var(--ink-2); font: 400 0.78rem/1.4 var(--mono); }
+.plan .dash { margin-block-start: 0.3rem; }
+.plan .link-arrow { margin-block-start: auto; padding-block-start: 0.9rem; }
+.note { margin-block-start: 1.4rem; color: var(--muted); font-size: 0.95rem; }
+
+/* Proyectos */
+.proj-list { display: grid; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; border-block-start: 2px solid var(--ink); }
+@media (min-width: 46rem) { .proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.proj { padding-block: 1.25rem 1.35rem; border-block-end: 1px solid var(--rule); }
+.status { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); font: 400 0.76rem/1 var(--mono); }
+.status::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--muted); }
+.status[data-s="prod"]::before { background: var(--ok); }
+.status[data-s="demo"]::before { background: var(--accent); }
+.status[data-s="proto"]::before, .status[data-s="dev"]::before { background: var(--warn); }
+.status[data-s="oss"]::before { background: var(--ink); }
+.proj h3 { margin-block-start: 0.65rem; font: 500 1.25rem/1.22 var(--serif); }
+.proj > p:not([class]) { margin-block-start: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+.proj > .proj-stack { margin-block-start: 0.6rem; color: var(--ink-2); font: 400 0.76rem/1.45 var(--mono); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-block-start: 0.7rem; }
+.links a { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; text-decoration-color: var(--rule); }
+.links a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.links .icon { width: 0.95em; height: 0.95em; }
+.also { margin-block-start: 1.75rem; color: var(--muted); }
+.also strong { color: var(--ink); font-weight: 600; }
+
+/* Tecnologías */
+.stack { border-block-start: 2px solid var(--ink); }
+.stack-row { display: grid; gap: 0.2rem 2rem; padding-block: 0.85rem; border-block-end: 1px solid var(--rule); }
+@media (min-width: 40rem) { .stack-row { grid-template-columns: 11rem minmax(0, 1fr); } }
+.stack dt { color: var(--muted); font: 400 0.8rem/1.75 var(--mono); }
+.stack dd { font-weight: 500; }
+.certs-h { margin-block: 2.5rem 0.9rem; font: 500 1.3rem/1.2 var(--serif); }
+
+/* Proceso */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 2px solid var(--ink); counter-reset: paso; }
+@media (min-width: 50rem) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.steps li { padding-block: 1.05rem 1.25rem; border-block-end: 1px solid var(--rule); counter-increment: paso; }
+.steps li:last-child { border-block-end: 0; }
+@media (min-width: 50rem) {
+  .steps li { padding-inline: 1rem; border-block-end: 0; }
+  .steps li:first-child { padding-inline-start: 0; }
+  .steps li + li { border-inline-start: 1px solid var(--rule); }
+}
+.steps li::before { content: counter(paso, decimal-leading-zero); display: block; margin-block-end: 0.7rem; color: var(--accent); font: 400 0.8rem/1 var(--mono); }
+.steps h3 { font-size: 1rem; }
+.steps p { margin-block-start: 0.35rem; color: var(--muted); font-size: 0.93rem; }
+.principles { display: grid; gap: 1.6rem 2.5rem; margin-block-start: clamp(2.25rem, 4vw, 3.25rem); padding-block-start: 1.5rem; border-block-start: 1px solid var(--rule); }
+@media (min-width: 46rem) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.principles h3 { font: 500 1.15rem/1.25 var(--serif); }
+.principles p { margin-block-start: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+
+/* Preguntas */
+.faq { border-block-start: 2px solid var(--ink); }
+.faq details { border-block-end: 1px solid var(--rule); }
+.faq summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding-block: 1rem;
+  font: 500 1.12rem/1.35 var(--serif);
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "+"; flex-shrink: 0; inline-size: 1rem; color: var(--accent); font: 400 1.05rem/1 var(--mono); }
+.faq details[open] > summary::before { content: "−"; }
+.faq summary:hover { color: var(--accent); }
+.faq details p { max-inline-size: 44rem; padding: 0 0 1.15rem 1.85rem; color: var(--muted); }
+.faq details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.faq details:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Contacto */
+.contact { display: grid; gap: 2.5rem; }
+@media (min-width: 72rem) { .contact { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3.5rem; align-items: start; } }
+.mail-big {
+  display: inline;
+  font: 500 clamp(1.55rem, 1.1rem + 1.9vw, 2.3rem)/1.15 var(--serif);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+.mail-big:hover { color: var(--accent); }
+.mail-big .icon { display: inline-block; width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; vertical-align: -0.04em; }
+.info { margin-block: 1.75rem 1.25rem; border-block-start: 1px solid var(--rule); }
+.info div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-block-end: 1px solid var(--rule); }
+.info dt { color: var(--muted); font: 400 0.8rem/1.75 var(--mono); }
+.copy-status { min-height: 1.5rem; margin-block-start: 0.6rem; color: var(--ok); font-size: 0.9rem; font-weight: 600; }
+
+.form-card { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--ink); background: var(--card); }
+.form-grid { display: grid; gap: 1.15rem; }
+@media (min-width: 40rem) { .form-grid { grid-template-columns: 1fr 1fr; } .field-full { grid-column: 1 / -1; } }
+.field { display: grid; gap: 0.35rem; align-content: start; }
+.field label { font-size: 0.93rem; font-weight: 600; }
+.hint { color: var(--muted); font-size: 0.84rem; }
+input, select, textarea {
+  width: 100%;
+  min-height: 2.95rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-block-end-color: var(--ink-2);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { min-height: 8.5rem; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+:is(input, select, textarea):user-invalid { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, var(--paper)); }
+:is(input, select, textarea):user-valid { border-color: var(--ok); }
+.error-msg { display: none; align-items: center; gap: 0.45rem; color: var(--danger); font-size: 0.86rem; font-weight: 600; }
+:is(input, select, textarea):user-invalid + .error-msg { display: flex; }
+.err-ico {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--danger);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.form-foot { display: grid; gap: 0.75rem; justify-items: start; }
+.form-note { color: var(--muted); font-size: 0.85rem; }
+.form-status { color: var(--ok); font-size: 0.9rem; font-weight: 600; }
+.form-status:empty, .copy-status:empty { display: none; }
+
+/* Pie */
+.site-footer { padding-block: 2.5rem 3rem; border-block-start: 2px solid var(--ink); }
+.footer-inner { display: grid; gap: 1.25rem; }
+@media (min-width: 56rem) { .footer-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; } }
+.footer-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; color: var(--muted); font-size: 0.92rem; }
+.footer-brand .brand-word { color: var(--ink); font-size: 1.9rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.footer-links a { color: var(--ink-2); font-size: 0.92rem; text-decoration: none; }
+.footer-links a:hover { color: var(--accent); text-decoration: underline; }
+.footer-legal { grid-column: 1 / -1; padding-block-start: 1rem; border-block-start: 1px solid var(--rule); color: var(--muted); font: 400 0.78rem/1.5 var(--mono); }
+
+@media (forced-colors: active) {
+  .status::before, .col-h i, .meter-bar i { background: CanvasText; }
+  .dash li::before, .sec-n, .steps li::before { color: CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido"><span data-i18n="skip">Saltar al contenido</span></a>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></svg>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="#inicio"><span class="brand-word">LRG</span><span class="brand-tag" data-i18n="brand.tag">desarrollo · hosting · infraestructura</span></a>
+    <nav class="site-nav" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span data-i18n="nav.menu">Menú</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="#servicios"><span data-i18n="nav.servicios">Servicios</span></a></li>
+        <li><a href="#crm"><span>CRM</span></a></li>
+        <li><a href="#hosting"><span>Hosting</span></a></li>
+        <li><a href="#proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li>
+        <li><a href="#tecnologias"><span data-i18n="nav.tecnologias">Tecnologías</span></a></li>
+        <li><a href="#proceso"><span data-i18n="nav.proceso">Proceso</span></a></li>
+        <li><a href="#contacto"><span data-i18n="nav.contacto">Contacto</span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" lang="en" hidden><span class="lang-code">EN</span><span class="visually-hidden lang-hint"> (switch to English)</span></button>
+      <a class="btn btn-ink btn-sm header-cta" href="#contacto"><span data-i18n="nav.cta">Escríbeme</span></a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<section class="hero" id="inicio" aria-labelledby="hero-h">
+  <div class="container">
+    <p class="kicker" data-i18n="hero.kicker">LRG · Ciudad de México · también a distancia</p>
+    <h1 id="hero-h" data-i18n="hero.h1">Desarrollo sistemas para negocios y me encargo de que sigan funcionando.</h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lead" data-i18n="hero.lead">Páginas web, sistemas a la medida, CRM, tiendas en línea, puntos de venta y asistentes con inteligencia artificial. Y también lo que hay detrás: hosting, dominio, servidores, red y soporte. Una sola persona de principio a fin.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-ink" href="#contacto"><span data-i18n="hero.cta1">Cuéntame tu proyecto</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="#servicios"><span data-i18n="hero.cta2">Ver los 40 servicios</span></a>
+        </div>
+      </div>
+      <nav class="index" aria-label="Áreas de servicio" data-i18n-attr="aria-label:index.label">
+        <p class="index-h" data-i18n="index.h">Índice de servicios</p>
+        <ol>
+          <li><a href="#area-dev"><span class="n" aria-hidden="true">01</span><span class="t" data-i18n="cat.dev">Desarrollo</span><span class="c">14</span></a></li>
+          <li><a href="#area-ia"><span class="n" aria-hidden="true">02</span><span class="t" data-i18n="cat.ia">IA y automatización</span><span class="c">4</span></a></li>
+          <li><a href="#area-host"><span class="n" aria-hidden="true">03</span><span class="t" data-i18n="cat.host">Hosting y servidores</span><span class="c">7</span></a></li>
+          <li><a href="#area-red"><span class="n" aria-hidden="true">04</span><span class="t" data-i18n="cat.red">Redes y seguridad</span><span class="c">3</span></a></li>
+          <li><a href="#area-plat"><span class="n" aria-hidden="true">05</span><span class="t" data-i18n="cat.plat">Plataformas</span><span class="c">4</span></a></li>
+          <li><a href="#area-marca"><span class="n" aria-hidden="true">06</span><span class="t" data-i18n="cat.marca">Marca y contenido</span><span class="c">5</span></a></li>
+          <li><a href="#area-soporte"><span class="n" aria-hidden="true">07</span><span class="t" data-i18n="cat.soporte">Soporte</span><span class="c">3</span></a></li>
+        </ol>
+      </nav>
+    </div>
+    <ul class="facts"><li><strong>20+</strong><span data-i18n="hero.s1">sistemas construidos</span></li><li><strong>2,000+</strong><span data-i18n="hero.s2">usuarios en producción</span></li><li><strong>4+</strong><span data-i18n="hero.s3">años en producción</span></li></ul>
+  </div>
+</section>
+<section class="section" id="servicios" aria-labelledby="servicios-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">01</p>
+      <h2 id="servicios-h" data-i18n="servicios.h2">Servicios</h2>
+      <p class="sec-lead" data-i18n="servicios.lead">40 servicios en 7 áreas. Si lo que buscas no está en la lista, pregúntame: casi siempre se puede.</p>
+    </header>
+    <div class="sec-body areas">
+      <section class="area" id="area-dev" aria-labelledby="area-dev-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">01</span><span id="area-dev-h"><span data-i18n="cat.dev">Desarrollo</span></span><span class="area-c" aria-hidden="true">14</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.web.h">Páginas web y landing pages</h4>
+            <p data-i18n="svc.web.p">Rápidas, adaptadas a celular y listas para aparecer en Google. Para presentar tu negocio y conseguir clientes.</p>
+            <p class="svc-tags"><span data-i18n="svc.web.t0">Diseño a la medida</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>SEO</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.web.t2">Formularios</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.sistemas.h">Sistemas web a la medida</h4>
+            <p data-i18n="svc.sistemas.p">Software hecho para la forma en que trabaja tu negocio: usuarios, permisos, reportes y paneles de control.</p>
+            <p class="svc-tags"><span data-i18n="svc.sistemas.t0">Paneles</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.sistemas.t1">Roles y permisos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.sistemas.t2">Reportes</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.crm.h">CRM para tus ventas</h4>
+            <p data-i18n="svc.crm.p">Todos tus clientes y prospectos en un solo lugar, con seguimiento, recordatorios y WhatsApp.</p>
+            <p class="svc-tags"><span data-i18n="svc.crm.t0">Prospectos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.crm.t1">Seguimiento</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>WhatsApp</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.tienda.h">Tiendas en línea</h4>
+            <p data-i18n="svc.tienda.p">Catálogo, carrito y pagos con tarjeta, con aviso de cada pedido a tu correo.</p>
+            <p class="svc-tags"><span data-i18n="svc.tienda.t0">Carrito</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.tienda.t1">Pagos en línea</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.tienda.t2">Pedidos</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.pos.h">Puntos de venta</h4>
+            <p data-i18n="svc.pos.p">Ventas en mostrador, mesas y comandas, cortes de caja y reportes del día para restaurantes y comercios.</p>
+            <p class="svc-tags"><span data-i18n="svc.pos.t0">Mesas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.pos.t1">Comandas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.pos.t2">Cortes de caja</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.inventario.h">Inventarios y almacenes</h4>
+            <p data-i18n="svc.inventario.p">Existencias por almacén, compras, lotes con caducidad, traspasos y conteos con lector o con la cámara.</p>
+            <p class="svc-tags"><span data-i18n="svc.inventario.t0">Existencias</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.inventario.t1">Compras</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.inventario.t2">Caducidades</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.citas.h">Citas y reservaciones</h4>
+            <p data-i18n="svc.citas.p">Agenda en línea para consultorios, barberías, estéticas y talleres, con recordatorios y calendario.</p>
+            <p class="svc-tags"><span data-i18n="svc.citas.t0">Agenda</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.citas.t1">Recordatorios</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Google Calendar</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.menu.h">Menú digital y pedidos</h4>
+            <p data-i18n="svc.menu.p">Tu carta en el celular de tus clientes con un código QR, fácil de cambiar y con pedidos en línea.</p>
+            <p class="svc-tags"><span data-i18n="svc.menu.t0">Código QR</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.menu.t1">Pedidos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.menu.t2">Tu marca</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.escolar.h">Control escolar</h4>
+            <p data-i18n="svc.escolar.p">Inscripciones, horarios, calificaciones, trámites y credenciales digitales para escuelas y universidades.</p>
+            <p class="svc-tags"><span data-i18n="svc.escolar.t0">Inscripciones</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.escolar.t1">Calificaciones</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.escolar.t2">Trámites</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.consultorios.h">Sistemas para consultorios</h4>
+            <p data-i18n="svc.consultorios.p">Citas, expedientes, recetas y seguimiento de pacientes, con permisos por rol.</p>
+            <p class="svc-tags"><span data-i18n="svc.consultorios.t0">Expedientes</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.consultorios.t1">Recetas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.consultorios.t2">Citas</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.registros.h">Registros y asistencia con QR</h4>
+            <p data-i18n="svc.registros.p">Inscripciones a eventos, pases y control de asistencia con código QR, validados al momento.</p>
+            <p class="svc-tags"><span data-i18n="svc.registros.t0">Eventos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.registros.t1">Pases QR</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.registros.t2">Asistencia</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.movil.h">Aplicaciones para celular y tableta</h4>
+            <p data-i18n="svc.movil.p">Sistemas pensados primero para el teléfono: tu equipo y tus clientes los usan desde el navegador, en cualquier lugar.</p>
+            <p class="svc-tags"><span data-i18n="svc.movil.t0">Celular</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.movil.t1">Tableta</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.movil.t2">Computadora</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.api.h">APIs e integraciones</h4>
+            <p data-i18n="svc.api.p">Conecto tu sistema con pagos en línea, WhatsApp, correo, Google y otros servicios.</p>
+            <p class="svc-tags"><span data-i18n="svc.api.t0">API REST</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.api.t1">Pagos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Google</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.juegos.h">Videojuegos y experiencias 3D</h4>
+            <p data-i18n="svc.juegos.p">Juegos en vivo para eventos y concursos, escenas 3D en la web y videojuegos en Godot 4.</p>
+            <p class="svc-tags"><span data-i18n="svc.juegos.t0">Eventos en vivo</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.juegos.t1">3D en la web</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Godot 4</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-ia" aria-labelledby="area-ia-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">02</span><span id="area-ia-h"><span data-i18n="cat.ia">IA y automatización</span></span><span class="area-c" aria-hidden="true">4</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.asistentes.h">Asistentes con inteligencia artificial</h4>
+            <p data-i18n="svc.asistentes.p">Responden con la información de tu negocio, por escrito o con voz, a cualquier hora.</p>
+            <p class="svc-tags"><span>Chat</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.asistentes.t1">Voz</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.asistentes.t2">Tu información</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.whatsapp.h">Bots de WhatsApp</h4>
+            <p data-i18n="svc.whatsapp.p">Atienden a tus clientes las 24 horas: resuelven dudas, toman sus datos y agendan citas.</p>
+            <p class="svc-tags"><span>WhatsApp</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.whatsapp.t1">Citas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.whatsapp.t2">Prospectos</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.automatizacion.h">Automatización de procesos</h4>
+            <p data-i18n="svc.automatizacion.p">Reportes, avisos y tareas que se hacen solos: menos trabajo a mano y menos errores.</p>
+            <p class="svc-tags"><span data-i18n="svc.automatizacion.t0">Reportes</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.automatizacion.t1">Avisos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.automatizacion.t2">Tareas programadas</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.correos.h">Envíos masivos de correo</h4>
+            <p data-i18n="svc.correos.p">Campañas personalizadas desde Excel, con plantillas y control de rebotes.</p>
+            <p class="svc-tags"><span data-i18n="svc.correos.t0">Plantillas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Excel</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.correos.t2">Rebotes</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-host" aria-labelledby="area-host-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">03</span><span id="area-host-h"><span data-i18n="cat.host">Hosting y servidores</span></span><span class="area-c" aria-hidden="true">7</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.hosting.h">Hosting para páginas y sistemas</h4>
+            <p data-i18n="svc.hosting.p">Tu página o sistema en línea en servidores administrados: rápido, seguro y con alguien que responde.</p>
+            <p class="svc-tags"><span data-i18n="svc.hosting.t0">Administrado</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.hosting.t1">Rápido</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.hosting.t2">Seguro</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.dominios.h">Dominios, SSL y correo empresarial</h4>
+            <p data-i18n="svc.dominios.p">Registro de tu dominio, certificado de seguridad (el candado) y correos con el nombre de tu marca.</p>
+            <p class="svc-tags"><span data-i18n="svc.dominios.t0">Dominio</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>SSL</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.dominios.t2">Correo @tumarca</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.servidores.h">Servidores y virtualización</h4>
+            <p data-i18n="svc.servidores.p">Instalación y administración de servidores Linux y Windows, máquinas virtuales y contenedores.</p>
+            <p class="svc-tags"><span>Linux</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Windows Server</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Docker</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.respaldos.h">Respaldos y recuperación</h4>
+            <p data-i18n="svc.respaldos.p">Copias automáticas de tu información y un plan probado para recuperarla si algo falla.</p>
+            <p class="svc-tags"><span data-i18n="svc.respaldos.t0">Automáticos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.respaldos.t1">Recuperación</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.respaldos.t2">Plan de contingencia</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.monitoreo.h">Monitoreo y mantenimiento</h4>
+            <p data-i18n="svc.monitoreo.p">Vigilancia las 24 horas, actualizaciones de seguridad y aviso inmediato si algo se cae.</p>
+            <p class="svc-tags"><span>24/7</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.monitoreo.t1">Actualizaciones</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.monitoreo.t2">Alertas</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.migraciones.h">Migraciones</h4>
+            <p data-i18n="svc.migraciones.p">Cambio de servidor, de hosting o a la nube, planeado para no perder información.</p>
+            <p class="svc-tags"><span data-i18n="svc.migraciones.t0">Planeado</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.migraciones.t1">Sin pérdidas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.migraciones.t2">Nube</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.bd.h">Bases de datos</h4>
+            <p data-i18n="svc.bd.p">Diseño, optimización, actualizaciones mayores y respaldos en PostgreSQL y MariaDB.</p>
+            <p class="svc-tags"><span>PostgreSQL</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>MariaDB</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.bd.t2">Optimización</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-red" aria-labelledby="area-red-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">04</span><span id="area-red-h"><span data-i18n="cat.red">Redes y seguridad</span></span><span class="area-c" aria-hidden="true">3</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.redes.h">Redes para oficinas y escuelas</h4>
+            <p data-i18n="svc.redes.p">Diseño e instalación de cableado estructurado, Wi-Fi empresarial, switches y VLANs.</p>
+            <p class="svc-tags"><span data-i18n="svc.redes.t0">Cableado</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Wi-Fi</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>VLANs</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.firewall.h">Firewalls y accesos remotos</h4>
+            <p data-i18n="svc.firewall.p">Protección para tu red y conexiones seguras (VPN) para trabajar desde cualquier lugar.</p>
+            <p class="svc-tags"><span>Firewall</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>VPN</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.firewall.t2">Accesos</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.seguridad.h">Revisiones de seguridad</h4>
+            <p data-i18n="svc.seguridad.p">Revisión de tu página, sistema o servidor, con informe de hallazgos y las correcciones aplicadas.</p>
+            <p class="svc-tags"><span data-i18n="svc.seguridad.t0">Auditoría</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.seguridad.t1">Informe</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.seguridad.t2">Correcciones</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-plat" aria-labelledby="area-plat-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">05</span><span id="area-plat-h"><span data-i18n="cat.plat">Plataformas</span></span><span class="area-c" aria-hidden="true">4</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.lms.h">Plataformas educativas</h4>
+            <p data-i18n="svc.lms.p">Instalación y administración de Moodle y Canvas LMS: cursos, usuarios, calificaciones y respaldos.</p>
+            <p class="svc-tags"><span>Moodle</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Canvas LMS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.lms.t2">Cursos en línea</span></p>
+          </li>
+          <li class="svc">
+            <h4>WordPress</h4>
+            <p data-i18n="svc.wordpress.p">Páginas y blogs que tú mismo actualizas, siempre al día y protegidos.</p>
+            <p class="svc-tags"><span>Blogs</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.wordpress.t1">Autoadministrable</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.wordpress.t2">Al día</span></p>
+          </li>
+          <li class="svc">
+            <h4>Odoo (ERP)</h4>
+            <p data-i18n="svc.odoo.p">Instalación y administración de Odoo para ventas, inventario, intranet y la operación de tu empresa.</p>
+            <p class="svc-tags"><span>ERP</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Intranet</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.odoo.t2">Usuarios</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.bibliotecas.h">Bibliotecas y repositorios digitales</h4>
+            <p data-i18n="svc.bibliotecas.p">Koha para catálogos de biblioteca y DSpace para repositorios institucionales.</p>
+            <p class="svc-tags"><span>Koha</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>DSpace</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.bibliotecas.t2">Catálogos</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-marca" aria-labelledby="area-marca-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">06</span><span id="area-marca-h"><span data-i18n="cat.marca">Marca y contenido</span></span><span class="area-c" aria-hidden="true">5</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.videos.h">Videos para redes sociales</h4>
+            <p data-i18n="svc.videos.p">Promocionales, tutoriales y manuales en video, con subtítulos y la identidad de tu marca.</p>
+            <p class="svc-tags"><span>Reels</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>TikTok</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.videos.t2">Subtítulos</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.redes-sociales.h">Gestión de redes sociales</h4>
+            <p data-i18n="svc.redes-sociales.p">Calendario de contenido y publicaciones programadas en Facebook, Instagram y TikTok.</p>
+            <p class="svc-tags"><span data-i18n="svc.redes-sociales.t0">Calendario</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.redes-sociales.t1">Programación</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.redes-sociales.t2">Contenido</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.logo.h">Logo e identidad visual</h4>
+            <p data-i18n="svc.logo.p">Logotipo, colores y estilo para que tu marca se vea igual de bien en todos lados.</p>
+            <p class="svc-tags"><span>Logo</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.logo.t1">Colores</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.logo.t2">Estilo</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.nfc.h">Tarjetas y etiquetas NFC</h4>
+            <p data-i18n="svc.nfc.p">Acercan el celular y se abre tu página, tus redes, tu WhatsApp o tus reseñas.</p>
+            <p class="svc-tags"><span>NFC</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.nfc.t1">Reseñas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.nfc.t2">Redes</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.maps.h">Google Maps y perfil de negocio</h4>
+            <p data-i18n="svc.maps.p">Que te encuentren en Google con tu dirección, horario, fotos y reseñas.</p>
+            <p class="svc-tags"><span>Google Maps</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.maps.t1">Reseñas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.maps.t2">Negocio local</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="area" id="area-soporte" aria-labelledby="area-soporte-h">
+        <h3 class="area-h"><span class="area-n" aria-hidden="true">07</span><span id="area-soporte-h"><span data-i18n="cat.soporte">Soporte</span></span><span class="area-c" aria-hidden="true">3</span></h3>
+        <ul class="svc-list">
+          <li class="svc">
+            <h4 data-i18n="svc.consultoria.h">Consultoría tecnológica</h4>
+            <p data-i18n="svc.consultoria.p">Te ayudo a elegir la mejor solución antes de invertir, sin venderte lo que no necesitas.</p>
+            <p class="svc-tags"><span data-i18n="svc.consultoria.t0">Asesoría</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.consultoria.t1">Planeación</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.consultoria.t2">Presupuesto</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.soporte.h">Soporte técnico</h4>
+            <p data-i18n="svc.soporte.p">Mesa de ayuda, computadoras, impresoras y redes, a distancia o en persona en la Ciudad de México.</p>
+            <p class="svc-tags"><span data-i18n="svc.soporte.t0">A distancia</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.soporte.t1">En persona</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.soporte.t2">Mesa de ayuda</span></p>
+          </li>
+          <li class="svc">
+            <h4 data-i18n="svc.informes.h">Informes técnicos</h4>
+            <p data-i18n="svc.informes.p">Documentación clara de sistemas, redes y revisiones, lista para entregar a tu dirección o a tus clientes.</p>
+            <p class="svc-tags"><span data-i18n="svc.informes.t0">Documentación</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.informes.t1">Diagramas</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="svc.informes.t2">Manuales</span></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="crm" aria-labelledby="crm-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">02</p>
+      <h2 id="crm-h" data-i18n="crm.h2">CRM a la medida</h2>
+      <p class="sec-lead" data-i18n="crm.lead">Hecho a la forma en que vendes, no al revés: sabes en qué va cada cliente, quién le da seguimiento y cuánto vas a cerrar este mes.</p>
+    </header>
+    <div class="sec-body">
+      <ul class="features dash">
+        <li><span data-i18n="crm.f1">Clientes y prospectos con todo su historial</span></li>
+        <li><span data-i18n="crm.f2">Embudo de ventas por etapas</span></li>
+        <li><span data-i18n="crm.f3">Tareas, seguimiento y recordatorios</span></li>
+        <li><span data-i18n="crm.f4">WhatsApp y correo conectados</span></li>
+        <li><span data-i18n="crm.f5">Cotizaciones y pedidos</span></li>
+        <li><span data-i18n="crm.f6">Reportes y metas del equipo</span></li>
+        <li><span data-i18n="crm.f7">Usuarios con roles y permisos</span></li>
+        <li><span data-i18n="crm.f8">Desde la computadora o el celular</span></li>
+      </ul>
+      <a class="btn btn-ink" href="#contacto" data-servicio="crm"><span data-i18n="crm.cta">Quiero mi CRM</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <figure class="mock">
+        <div class="mock-frame" role="img" aria-label="Ejemplo de un CRM: embudo de ventas con prospectos por etapa" data-i18n-attr="aria-label:crm.mock">
+          <div class="mock-top"><span class="mock-title" data-i18n="crm.mtitle">Embudo de ventas</span><span class="mock-kpi"><span><span data-i18n="crm.k1">Prospectos activos</span> <b>8</b></span><span><span data-i18n="crm.k2">En propuesta</span> <b>$47,400</b></span><span><span data-i18n="crm.k3">Ganado este mes</span> <b>$28,200</b></span></span></div>
+          <div class="board"><div class="col" style="--c:var(--muted)"><p class="col-h"><span><i aria-hidden="true"></i><span data-i18n="crm.c1">Nuevos</span></span><span>2</span></p><div class="deal"><b data-i18n="crm.c1.d0">Florería</b><span>WhatsApp</span><em>$8,500</em></div><div class="deal"><b data-i18n="crm.c1.d1">Ferretería</b><span data-i18n="crm.c1.t1">Página web</span><em>$12,300</em></div></div><div class="col" style="--c:var(--warn)"><p class="col-h"><span><i aria-hidden="true"></i><span data-i18n="crm.c2">Seguimiento</span></span><span>2</span></p><div class="deal"><b data-i18n="crm.c2.d0">Consultorio dental</b><span data-i18n="crm.c2.t0">Llamar hoy</span><em>$18,000</em></div><div class="deal"><b data-i18n="crm.c2.d1">Gimnasio</b><span data-i18n="crm.c2.t1">Correo</span><em>$9,800</em></div></div><div class="col" style="--c:var(--accent)"><p class="col-h"><span><i aria-hidden="true"></i><span data-i18n="crm.c3">Propuesta</span></span><span>2</span></p><div class="deal"><b data-i18n="crm.c3.d0">Taquería</b><span data-i18n="crm.c3.t0">Cotización</span><em>$15,400</em></div><div class="deal"><b data-i18n="crm.c3.d1">Escuela</b><span data-i18n="crm.c3.t1">Reunión</span><em>$32,000</em></div></div><div class="col" style="--c:var(--ok)"><p class="col-h"><span><i aria-hidden="true"></i><span data-i18n="crm.c4">Ganados</span></span><span>2</span></p><div class="deal"><b data-i18n="crm.c4.d0">Estética</b><span data-i18n="crm.c4.t0">Cerrado</span><em>$7,200</em></div><div class="deal"><b data-i18n="crm.c4.d1">Taller mecánico</b><span data-i18n="crm.c4.t1">Cerrado</span><em>$21,000</em></div></div></div>
+          <div class="meter"><p class="meter-row"><span data-i18n="crm.goal">Meta del mes</span><span>80%</span></p><div class="meter-bar"><i></i></div></div>
+        </div>
+        <figcaption data-i18n="crm.caption">Así se ve un embudo de ventas. Los negocios y las cifras son de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="hosting" aria-labelledby="hosting-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">03</p>
+      <h2 id="hosting-h" data-i18n="hosting.h2">Hosting y servidores</h2>
+      <p class="sec-lead" data-i18n="hosting.lead">Yo me encargo del servidor, el dominio, la seguridad y los respaldos. Tú te encargas de tu negocio.</p>
+    </header>
+    <div class="sec-body">
+      <div class="plans">
+      <article class="plan">
+        <h3 data-i18n="host.p1.h">Página</h3>
+        <p class="plan-for" data-i18n="host.p1.for">Para tu página web o landing page</p>
+        <ul class="dash"><li><span data-i18n="host.p1.i0">Hosting rápido y seguro</span></li><li><span data-i18n="host.p1.i1">Dominio y certificado SSL</span></li><li><span data-i18n="host.p1.i2">Correo con tu marca</span></li><li><span data-i18n="host.p1.i3">Respaldos automáticos</span></li></ul>
+        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan">
+        <h3 data-i18n="host.p2.h">Sistema</h3>
+        <p class="plan-for" data-i18n="host.p2.for">Para sistemas, tiendas en línea y CRM</p>
+        <p class="plan-plus" data-i18n="host.p2.plus">Todo lo de Página, más:</p><ul class="dash"><li><span data-i18n="host.p2.i0">Base de datos administrada</span></li><li><span data-i18n="host.p2.i1">Monitoreo 24/7</span></li><li><span data-i18n="host.p2.i2">Actualizaciones de seguridad</span></li><li><span data-i18n="host.p2.i3">Soporte directo</span></li></ul>
+        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan">
+        <h3 data-i18n="host.p3.h">Servidor administrado</h3>
+        <p class="plan-for" data-i18n="host.p3.for">Para empresas y escuelas</p>
+        <ul class="dash"><li><span data-i18n="host.p3.i0">Servidor dedicado o virtual</span></li><li><span data-i18n="host.p3.i1">Red, firewall y VPN</span></li><li><span data-i18n="host.p3.i2">Respaldos y plan de recuperación</span></li><li><span data-i18n="host.p3.i3">Soporte prioritario</span></li></ul>
+        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </article>
+      </div>
+      <p class="note" data-i18n="host.note">El precio depende de lo que necesites: te mando la cotización por escrito.</p>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="proyectos" aria-labelledby="proyectos-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">04</p>
+      <h2 id="proyectos-h" data-i18n="proyectos.h2">Proyectos</h2>
+      <p class="sec-lead" data-i18n="proyectos.lead">Casi todo es código privado, así que cada proyecto se cuenta por lo que hace y no por su nombre.</p>
+    </header>
+    <div class="sec-body">
+      <ul class="proj-list">
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.escolar.h">Gestión escolar universitaria</h3>
+          <p data-i18n="proj.escolar.p">Inscripción, horarios, credencial con QR, trámites, calificaciones y certificados para alumnos y servicios escolares. Más de 2,000 usuarios.</p>
+          <p class="proj-stack"><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.tramites.h">Trámites académicos y administrativos</h3>
+          <p data-i18n="proj.tramites.p">Reescritura completa en TypeScript: actas, calificaciones, servicio social, posgrado, titulación y credenciales digitales.</p>
+          <p class="proj-stack"><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Node.js</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.campos.h">Campos clínicos</h3>
+          <p data-i18n="proj.campos.p">Asignación de sedes clínicas para Medicina y Enfermería: ciclos, grupos, selección por promedio, permutas e informes.</p>
+          <p class="proj-stack"><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.evaluacion.h">Evaluación educativa</h3>
+          <p data-i18n="proj.evaluacion.p">Elaboración y revisión de reactivos de examen, con asignación a docentes, mesas de trabajo, minutas y bitácoras.</p>
+          <p class="proj-stack"><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Next.js</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.asistente.h">Asistente virtual con IA y voz</h3>
+          <p data-i18n="proj.asistente.p">Atiende a una comunidad universitaria, con inicio de sesión de Google y respuestas habladas.</p>
+          <p class="proj-stack"><span data-i18n="proj.tag.IA">IA</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="proj.tag.Voz">Voz</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>TypeScript</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.juego.h">Juego de preguntas en vivo</h3>
+          <p data-i18n="proj.juego.p">Concurso estilo programa de televisión para eventos: tablero en pantalla, operador con teclado, ronda final y registro con QR.</p>
+          <p class="proj-stack"><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="proj.tag.Tiempo real">Tiempo real</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="demo" data-i18n="estado.demo">Listos para tu marca</p>
+          <h3 data-i18n="proj.negocios.h">Sistemas para negocios</h3>
+          <p data-i18n="proj.negocios.p">Puntos de venta para restaurantes, inventario para comercializadoras y plataformas de citas, menú digital y talleres, cada negocio con su propia marca.</p>
+          <p class="proj-stack"><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.pagos.h">Páginas con pagos en línea</h3>
+          <p data-i18n="proj.pagos.p">Páginas de venta con cotizador, carrito, pagos con tarjeta, asistente con IA y aviso de cada pedido.</p>
+          <p class="proj-stack"><span>React</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="proj.tag.Pagos en línea">Pagos en línea</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="priv" data-i18n="estado.priv">Privado</p>
+          <h3 data-i18n="proj.socioemocional.h">Plataforma socioemocional con IA</h3>
+          <p data-i18n="proj.socioemocional.p">Acompañamiento a estudiantes por etapas con un asistente de IA, encuestas y paneles para docentes y escuelas.</p>
+          <p class="proj-stack"><span data-i18n="proj.tag.IA">IA</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>PostgreSQL</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.clinico.h">Expediente clínico y citas</h3>
+          <p data-i18n="proj.clinico.p">Consultorio universitario: citas, expedientes, recetas y seguimiento, con permisos por rol.</p>
+          <p class="proj-stack"><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.suite.h">Suite de 7 aplicaciones internas</h3>
+          <p data-i18n="proj.suite.p">Almacén y adquisiciones, mesa de ayuda, tickets, préstamo de equipo y audiovisual, y soporte con QR.</p>
+          <p class="proj-stack"><span>JavaScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Web</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="prod" data-i18n="estado.prod">En producción</p>
+          <h3 data-i18n="proj.bd.h">Actualización mayor de bases de datos</h3>
+          <p data-i18n="proj.bd.p">Actualización del motor de bases de datos de sistemas en producción, con cada aplicación verificada e informe técnico.</p>
+          <p class="proj-stack"><span>Linux</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="proj.tag.Bases de datos">Bases de datos</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="proj.tag.Informe técnico">Informe técnico</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="proto" data-i18n="estado.proto">Prototipo</p>
+          <h3 data-i18n="proj.simulador.h">Simulador clínico 3D</h3>
+          <p data-i18n="proj.simulador.p">Paciente virtual en 3D con casos clínicos ficticios y sesiones dirigidas por un instructor.</p>
+          <p class="proj-stack"><span>3D</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>React</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="dev" data-i18n="estado.dev">En desarrollo</p>
+          <h3 data-i18n="proj.videojuego.h">Videojuego de mundo abierto</h3>
+          <p data-i18n="proj.videojuego.p">Ambientado en México, con estética de PlayStation 1: gráficos de baja resolución, shaders y diseño de niveles.</p>
+          <p class="proj-stack"><span>Godot 4</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>GDScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Shaders</span></p>
+        </li>
+        <li class="proj">
+          <p class="status" data-s="oss" data-i18n="estado.oss">Código abierto</p>
+          <h3>agent-desktop (Vercel Labs)</h3>
+          <p data-i18n="proj.agent-desktop.p">Dos correcciones con pruebas, integradas al proyecto en los PR #800 y #803 con crédito de coautor.</p>
+          <p class="proj-stack"><span>macOS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>CLI</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Open source</span></p><p class="links"><a href="https://github.com/vercel-labs/agent-desktop/pull/800" rel="noopener" target="_blank">PR #800<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></a><a href="https://github.com/vercel-labs/agent-desktop/pull/803" rel="noopener" target="_blank">PR #803<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></a></p>
+        </li>
+      </ul>
+      <p class="also"><strong data-i18n="also.h">También he construido:</strong> <span data-i18n="also.0">Registro de aspirantes</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="also.1">Asistencia con QR</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="also.2">Comedor universitario</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="also.3">Comprobantes de titulación</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="also.4">Portal de divulgación en WordPress</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="also.5">Envío masivo de correos con Excel</span></p>
+    </div>
+  </div>
+</section>
+<section class="section" id="tecnologias" aria-labelledby="tecnologias-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">05</p>
+      <h2 id="tecnologias-h" data-i18n="tecnologias.h2">Tecnologías</h2>
+      <p class="sec-lead" data-i18n="tecnologias.lead">Las que están aquí las he usado en sistemas en producción, no sólo en tutoriales.</p>
+    </header>
+    <div class="sec-body">
+      <dl class="stack">
+        <div class="stack-row"><dt data-i18n="stack.lang">Lenguajes</dt><dd><span>TypeScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>JavaScript</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.back">Backend y APIs</dt><dd><span>Node.js</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>NestJS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Express</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Prisma</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>REST</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>WebSockets</span></dd></div>
+        <div class="stack-row"><dt>Frontend</dt><dd><span>React</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Next.js</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Vite</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Tailwind CSS</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.db">Bases de datos</dt><dd><span>PostgreSQL</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>MariaDB</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.srv">Servidores y nube</dt><dd><span>Ubuntu Server</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Windows Server</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Apache</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Nginx</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Docker</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>XCP-ng</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>VMware ESXi</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.net">Redes y seguridad</dt><dd><span>Cisco</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>VLANs</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="stack.c.Wi-Fi empresarial">Wi-Fi empresarial</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Firewalls</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>VPN</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>TLS / Let&#x27;s Encrypt</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.plat">Plataformas</dt><dd><span>Moodle</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Canvas LMS</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>WordPress</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Odoo</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>Koha</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>DSpace</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.crea">Creativo</dt><dd><span>Godot 4</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>GDScript</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="stack.c.3D en la web">3D en la web</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="stack.c.Herramientas de video">Herramientas de video</span></dd></div>
+        <div class="stack-row"><dt data-i18n="stack.flow">Flujo de trabajo</dt><dd><span>Git</span><span class="sep" aria-hidden="true">&nbsp;· </span><span>GitHub</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="stack.c.Pruebas en navegador">Pruebas en navegador</span><span class="sep" aria-hidden="true">&nbsp;· </span><span data-i18n="stack.c.Tareas programadas">Tareas programadas</span></dd></div>
+      </dl>
+      <h3 class="certs-h" data-i18n="certs.h">Formación y certificaciones</h3>
+      <ul class="certs dash"><li><span>CCNA 1–4 · Cisco Networking Academy</span></li><li><span>PCAP · Programming Essentials in Python</span></li><li><span>Cloud Computing · Google Actívate</span></li><li><span data-i18n="cert.3">Seguridad informática y hacking ético</span></li><li><span data-i18n="cert.4">Ingeniería en Sistemas Computacionales</span></li></ul>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="proceso" aria-labelledby="proceso-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">06</p>
+      <h2 id="proceso-h" data-i18n="proceso.h2">Cómo trabajo</h2>
+      <p class="sec-lead" data-i18n="proceso.lead">Un proceso claro, con avances que ves desde el principio y fechas por escrito.</p>
+    </header>
+    <div class="sec-body">
+      <ol class="steps">
+        <li><h3 data-i18n="paso.0.h">Platicamos</h3><p data-i18n="paso.0.p">Me cuentas qué necesitas y te digo con honestidad qué conviene.</p></li>
+        <li><h3 data-i18n="paso.1.h">Propuesta</h3><p data-i18n="paso.1.p">Alcance, tiempos y costo por escrito, sin letras chiquitas.</p></li>
+        <li><h3 data-i18n="paso.2.h">Construcción</h3><p data-i18n="paso.2.p">Avances que puedes ver y probar desde el principio.</p></li>
+        <li><h3 data-i18n="paso.3.h">Pruebas y lanzamiento</h3><p data-i18n="paso.3.p">Lo pruebo de verdad antes de entregarlo y lo publico con tu dominio y seguridad.</p></li>
+        <li><h3 data-i18n="paso.4.h">Soporte</h3><p data-i18n="paso.4.p">Sigo contigo con mantenimiento, mejoras y respaldos.</p></li>
+      </ol>
+      <div class="principles">
+        <div><h3 data-i18n="why.0.h">Todo en un solo lugar</h3><p data-i18n="why.0.p">Diseño, código, servidor y soporte con el mismo responsable: nada se pierde entre proveedores.</p></div>
+        <div><h3 data-i18n="why.1.h">Probado antes de entregar</h3><p data-i18n="why.1.p">Cada cambio se prueba en condiciones reales antes de decir «listo».</p></div>
+        <div><h3 data-i18n="why.2.h">Seguridad desde el inicio</h3><p data-i18n="why.2.p">Certificados, permisos, respaldos y actualizaciones desde el primer día.</p></div>
+        <div><h3 data-i18n="why.3.h">Trato directo</h3><p data-i18n="why.3.p">Hablas con quien construye tu proyecto. Respondo en menos de un día hábil.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="preguntas" aria-labelledby="preguntas-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">07</p>
+      <h2 id="preguntas-h" data-i18n="preguntas.h2">Preguntas frecuentes</h2>
+      <p class="sec-lead" data-i18n="preguntas.lead">Y si tu duda no está aquí, escríbeme.</p>
+    </header>
+    <div class="sec-body faq">
+        <details><summary data-i18n="faq.0.q">¿Cuánto cuesta un proyecto?</summary><p data-i18n="faq.0.a">Depende de lo que necesites. Cuéntame tu idea y te mando una cotización por escrito, sin compromiso.</p></details>
+        <details><summary data-i18n="faq.1.q">¿Cuánto tiempo tarda?</summary><p data-i18n="faq.1.a">Una página sencilla puede estar lista en pocos días; un sistema a la medida, en algunas semanas. Las fechas van por escrito en la propuesta.</p></details>
+        <details><summary data-i18n="faq.2.q">¿Puedo empezar con algo pequeño?</summary><p data-i18n="faq.2.a">Sí. Podemos empezar con una página o un solo módulo y crecer después, sin rehacer lo que ya funciona.</p></details>
+        <details><summary data-i18n="faq.3.q">¿También te encargas del hosting y el dominio?</summary><p data-i18n="faq.3.a">Sí: registro del dominio, hosting, certificado de seguridad, correo con tu marca, respaldos y monitoreo.</p></details>
+        <details><summary data-i18n="faq.4.q">¿Das mantenimiento después de entregar?</summary><p data-i18n="faq.4.a">Sí. Hay planes de soporte para actualizaciones, mejoras y atención cuando la necesites.</p></details>
+        <details><summary data-i18n="faq.5.q">¿Trabajas fuera de la Ciudad de México?</summary><p data-i18n="faq.5.a">Sí. Trabajo a distancia con cualquier lugar; en la Ciudad de México, también en persona.</p></details>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="contacto" aria-labelledby="contacto-h">
+  <div class="container sec-grid">
+    <header class="sec-head">
+      <p class="sec-n" aria-hidden="true">08</p>
+      <h2 id="contacto-h" data-i18n="contacto.h2">Contacto</h2>
+      <p class="sec-lead" data-i18n="contacto.lead">Cuéntame qué necesitas y te respondo en menos de un día hábil con una propuesta clara.</p>
+    </header>
+    <div class="sec-body contact">
+      <div class="contact-copy">
+        <a class="mail-big" href="mailto:luisrosasgom@gmail.com?subject=LRG"><span data-i18n="contacto.mail">Escríbeme un correo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        <dl class="info">
+          <div><dt data-i18n="contacto.i1">Ubicación</dt><dd data-i18n="contacto.i1v">Ciudad de México · también a distancia</dd></div>
+          <div><dt data-i18n="contacto.i2">Respuesta</dt><dd data-i18n="contacto.i2v">En menos de un día hábil</dd></div>
+          <div><dt data-i18n="contacto.i3">Cotización</dt><dd data-i18n="contacto.i3v">Por escrito y sin compromiso</dd></div>
+        </dl>
+        <button class="btn btn-sm" id="copy-email" type="button" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span data-i18n="contacto.copy">Copiar el correo</span></button>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
+      <form class="form-card form-grid" id="contact-form" action="mailto:luisrosasgom@gmail.com" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="f-nombre"><span data-i18n="f.nombre">Nombre</span></label>
+          <span class="hint" id="h-nombre" data-i18n="f.h.nombre">Tu nombre o el de tu negocio</span>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="h-nombre" data-error="e-nombre">
+          <p class="error-msg" id="e-nombre"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.nombre">Escribe tu nombre.</span></p>
+        </div>
+        <div class="field">
+          <label for="f-correo"><span data-i18n="f.correo">Correo</span></label>
+          <span class="hint" id="h-correo" data-i18n="f.h.correo">Formato: tu@correo.com</span>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="h-correo" data-error="e-correo">
+          <p class="error-msg" id="e-correo"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.correo">Escribe un correo con el formato tu@correo.com.</span></p>
+        </div>
+        <div class="field field-full">
+          <label for="f-servicio"><span data-i18n="f.servicio">¿Qué necesitas?</span></label>
+          <select id="f-servicio" name="servicio"><option value="" data-i18n="f.opt.none">Elige una opción (opcional)</option><option value="web" data-i18n="f.opt.web">Página web</option><option value="sistema" data-i18n="f.opt.sistema">Sistema a la medida</option><option value="crm">CRM</option><option value="tienda" data-i18n="f.opt.tienda">Tienda en línea</option><option value="pos" data-i18n="f.opt.pos">Punto de venta o inventario</option><option value="ia" data-i18n="f.opt.ia">Asistente con IA o bot de WhatsApp</option><option value="hosting" data-i18n="f.opt.hosting">Hosting, dominio o servidores</option><option value="redes" data-i18n="f.opt.redes">Redes o seguridad</option><option value="contenido" data-i18n="f.opt.contenido">Videos o redes sociales</option><option value="otro" data-i18n="f.opt.otro">Otra cosa</option></select>
+        </div>
+        <div class="field field-full">
+          <label for="f-mensaje"><span data-i18n="f.mensaje">Cuéntame tu proyecto</span></label>
+          <textarea id="f-mensaje" name="mensaje" rows="5" required data-error="e-mensaje"></textarea>
+          <p class="error-msg" id="e-mensaje"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.mensaje">Escribe unas líneas sobre tu proyecto.</span></p>
+        </div>
+        <div class="field-full form-foot">
+          <button class="btn btn-ink" type="submit"><span data-i18n="f.enviar">Enviar mensaje</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <p class="form-note" data-i18n="f.nota">Se abre tu correo con el mensaje listo; esta página no guarda nada.</p>
+          <p class="form-status" id="form-status" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span class="brand-word">LRG</span><span data-i18n="foot.tag">Desarrollo, hosting e infraestructura.</span></p>
+    <ul class="footer-links"><li><a href="#servicios"><span data-i18n="nav.servicios">Servicios</span></a></li><li><a href="#crm"><span>CRM</span></a></li><li><a href="#hosting"><span>Hosting</span></a></li><li><a href="#proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li><li><a href="#tecnologias"><span data-i18n="nav.tecnologias">Tecnologías</span></a></li><li><a href="#proceso"><span data-i18n="nav.proceso">Proceso</span></a></li><li><a href="#contacto"><span data-i18n="nav.contacto">Contacto</span></a></li><li><a href="#inicio"><span data-i18n="foot.top">Arriba</span></a></li></ul>
+    <p class="footer-legal">© <span id="year">2026</span> LRG · <span data-i18n="foot.legal">Ciudad de México. Sin rastreadores ni cookies.</span></p>
+  </div>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const EN = {"also.0": "Applicant registration", "also.1": "QR attendance", "also.2": "Campus cafeteria", "also.3": "Graduation receipts", "also.4": "WordPress outreach portal", "also.5": "Bulk email from Excel", "also.h": "I've also built:", "brand.tag": "development · hosting · infrastructure", "cat.dev": "Development", "cat.host": "Hosting & servers", "cat.ia": "AI & automation", "cat.marca": "Brand & content", "cat.plat": "Platforms", "cat.red": "Networks & security", "cat.soporte": "Support", "cert.3": "Cybersecurity and ethical hacking", "cert.4": "B.S. in Computer Systems Engineering", "certs.h": "Education and certifications", "contacto.copy": "Copy the email address", "contacto.h2": "Contact", "contacto.i1": "Location", "contacto.i1v": "Mexico City · remote work too", "contacto.i2": "Reply", "contacto.i2v": "Within one business day", "contacto.i3": "Quote", "contacto.i3v": "In writing, no strings attached", "contacto.lead": "Tell me what you need and I'll reply within one business day with a clear proposal.", "contacto.mail": "Send me an email", "crm.c1": "New", "crm.c1.d0": "Flower shop", "crm.c1.d1": "Hardware store", "crm.c1.t1": "Website", "crm.c2": "Follow-up", "crm.c2.d0": "Dental clinic", "crm.c2.d1": "Gym", "crm.c2.t0": "Call today", "crm.c2.t1": "Email", "crm.c3": "Proposal", "crm.c3.d0": "Taco shop", "crm.c3.d1": "School", "crm.c3.t0": "Quote", "crm.c3.t1": "Meeting", "crm.c4": "Won", "crm.c4.d0": "Beauty salon", "crm.c4.d1": "Repair shop", "crm.c4.t0": "Closed", "crm.c4.t1": "Closed", "crm.caption": "This is what a sales pipeline looks like. The businesses and figures are examples.", "crm.cta": "I want my CRM", "crm.f1": "Customers and leads with their full history", "crm.f2": "Sales pipeline by stage", "crm.f3": "Tasks, follow-ups and reminders", "crm.f4": "WhatsApp and email connected", "crm.f5": "Quotes and orders", "crm.f6": "Team reports and goals", "crm.f7": "Users with roles and permissions", "crm.f8": "From your computer or your phone", "crm.goal": "Monthly goal", "crm.h2": "Custom CRM", "crm.k1": "Active leads", "crm.k2": "In proposal", "crm.k3": "Won this month", "crm.lead": "Built around the way you sell, not the other way around: know where every customer stands, who is following up and how much you'll close this month.", "crm.mock": "Sample CRM: sales pipeline with leads by stage", "crm.mtitle": "Sales pipeline", "estado.demo": "Ready for your brand", "estado.dev": "In development", "estado.oss": "Open source", "estado.priv": "Private", "estado.prod": "In production", "estado.proto": "Prototype", "f.correo": "Email", "f.e.correo": "Enter an email address in the format you@example.com.", "f.e.mensaje": "Please write a few lines about your project.", "f.e.nombre": "Please enter your name.", "f.enviar": "Send message", "f.h.correo": "Format: you@example.com", "f.h.nombre": "Your name or your business's name", "f.mensaje": "Tell me about your project", "f.nombre": "Name", "f.nota": "Your email app opens with the message ready; this page stores nothing.", "f.opt.contenido": "Videos or social media", "f.opt.hosting": "Hosting, domain or servers", "f.opt.ia": "AI assistant or WhatsApp bot", "f.opt.none": "Choose an option (optional)", "f.opt.otro": "Something else", "f.opt.pos": "Point of sale or inventory", "f.opt.redes": "Networks or security", "f.opt.sistema": "Custom system", "f.opt.tienda": "Online store", "f.opt.web": "Website", "f.servicio": "What do you need?", "faq.0.a": "It depends on what you need. Tell me your idea and I'll send you a written quote, no strings attached.", "faq.0.q": "How much does a project cost?", "faq.1.a": "A simple website can be ready in a few days; a custom system, in a few weeks. The dates go in writing in the proposal.", "faq.1.q": "How long does it take?", "faq.2.a": "Yes. We can start with a website or a single module and grow later, without redoing what already works.", "faq.2.q": "Can I start small?", "faq.3.a": "Yes: domain registration, hosting, security certificate, branded email, backups and monitoring.", "faq.3.q": "Do you also handle hosting and the domain?", "faq.4.a": "Yes. There are support plans for updates, improvements and help whenever you need it.", "faq.4.q": "Do you offer maintenance after launch?", "faq.5.a": "Yes. I work remotely with clients anywhere; in Mexico City, on-site as well.", "faq.5.q": "Do you work outside Mexico City?", "foot.legal": "Mexico City. No trackers, no cookies.", "foot.tag": "Development, hosting and infrastructure.", "foot.top": "Back to top", "hero.cta1": "Tell me about your project", "hero.cta2": "See all 40 services", "hero.h1": "I build software for businesses and make sure it keeps running.", "hero.kicker": "LRG · Mexico City · remote work too", "hero.lead": "Websites, custom systems, CRMs, online stores, point of sale and AI assistants. And everything behind them: hosting, domains, servers, networks and support. One person from start to finish.", "hero.s1": "systems built", "hero.s2": "users in production", "hero.s3": "years in production", "host.cta": "Ask for a quote", "host.note": "Pricing depends on what you need: I'll send you a written quote.", "host.p1.for": "For your website or landing page", "host.p1.h": "Website", "host.p1.i0": "Fast, secure hosting", "host.p1.i1": "Domain and SSL certificate", "host.p1.i2": "Branded email", "host.p1.i3": "Automatic backups", "host.p2.for": "For systems, online stores and CRMs", "host.p2.h": "System", "host.p2.i0": "Managed database", "host.p2.i1": "24/7 monitoring", "host.p2.i2": "Security updates", "host.p2.i3": "Direct support", "host.p2.plus": "Everything in Website, plus:", "host.p3.for": "For companies and schools", "host.p3.h": "Managed server", "host.p3.i0": "Dedicated or virtual server", "host.p3.i1": "Network, firewall and VPN", "host.p3.i2": "Backups and a recovery plan", "host.p3.i3": "Priority support", "hosting.h2": "Hosting & servers", "hosting.lead": "I take care of the server, the domain, security and backups. You take care of your business.", "index.h": "Service index", "index.label": "Service areas", "meta.desc": "Websites, custom systems, CRMs, online stores, point of sale, AI assistants, hosting, servers and networks. One person from start to finish.", "meta.title": "LRG · Development, hosting and infrastructure", "nav.contacto": "Contact", "nav.cta": "Write to me", "nav.label": "Main", "nav.menu": "Menu", "nav.proceso": "Process", "nav.proyectos": "Projects", "nav.servicios": "Services", "nav.tecnologias": "Tech stack", "paso.0.h": "We talk", "paso.0.p": "You tell me what you need and I tell you honestly what makes sense.", "paso.1.h": "Proposal", "paso.1.p": "Scope, timeline and cost in writing, with no fine print.", "paso.2.h": "Build", "paso.2.p": "Progress you can see and try from the very beginning.", "paso.3.h": "Testing and launch", "paso.3.p": "I test it for real before delivery and launch it with your domain and security.", "paso.4.h": "Support", "paso.4.p": "I stay with you for maintenance, improvements and backups.", "preguntas.h2": "FAQ", "preguntas.lead": "And if your question isn't here, just write to me.", "proceso.h2": "How I work", "proceso.lead": "A clear process, with progress you see from the start and dates in writing.", "proj.agent-desktop.p": "Two fixes with tests, merged into the project in PRs #800 and #803 with co-author credit.", "proj.asistente.h": "AI voice assistant", "proj.asistente.p": "Serves a university community, with Google sign-in and spoken answers.", "proj.bd.h": "Major database upgrade", "proj.bd.p": "Database engine upgrade for production systems, with every application verified and a technical report.", "proj.campos.h": "Clinical placements", "proj.campos.p": "Assignment of clinical sites for Medicine and Nursing: cycles, groups, GPA-based selection, swaps and reports.", "proj.clinico.h": "Clinical records and appointments", "proj.clinico.p": "Campus clinic: appointments, medical records, prescriptions and follow-up, with role-based access.", "proj.escolar.h": "University student management", "proj.escolar.p": "Enrollment, schedules, QR student ID, requests, grades and certificates for students and registrar staff. 2,000+ users.", "proj.evaluacion.h": "Educational assessment", "proj.evaluacion.p": "Authoring and review of exam questions, with teacher assignment, working sessions, minutes and logs.", "proj.juego.h": "Live quiz game", "proj.juego.p": "TV-show-style contest for events: big-screen board, keyboard operator, final round and QR registration.", "proj.negocios.h": "Business systems", "proj.negocios.p": "Point of sale for restaurants, inventory for distributors, and platforms for bookings, digital menus and repair shops, each business with its own brand.", "proj.pagos.h": "Websites with online payments", "proj.pagos.p": "Sales websites with a quote builder, cart, card payments, an AI assistant and order notifications.", "proj.simulador.h": "3D clinical simulator", "proj.simulador.p": "A 3D virtual patient with fictional clinical cases and instructor-led sessions.", "proj.socioemocional.h": "AI social-emotional platform", "proj.socioemocional.p": "Step-by-step student support with an AI companion, surveys and dashboards for teachers and schools.", "proj.suite.h": "Suite of 7 internal apps", "proj.suite.p": "Warehouse and procurement, help desk, tickets, equipment and A/V loans, and QR-based support.", "proj.tag.Bases de datos": "Databases", "proj.tag.IA": "AI", "proj.tag.Informe técnico": "Technical report", "proj.tag.Pagos en línea": "Online payments", "proj.tag.Tiempo real": "Real time", "proj.tag.Voz": "Voice", "proj.tramites.h": "Academic and administrative workflows", "proj.tramites.p": "Complete rewrite in TypeScript: grade records, social service, graduate programs, graduation and digital credentials.", "proj.videojuego.h": "Open-world video game", "proj.videojuego.p": "Set in Mexico with a PlayStation 1 look: low-res graphics, shaders and level design.", "proyectos.h2": "Projects", "proyectos.lead": "Most of it is private code, so each project is described by what it does rather than by its name.", "servicios.h2": "Services", "servicios.lead": "40 services in 7 areas. If what you need isn't listed, ask me: it can almost always be done.", "skip": "Skip to content", "stack.back": "Backend & APIs", "stack.c.3D en la web": "Web 3D", "stack.c.Herramientas de video": "Video tools", "stack.c.Pruebas en navegador": "Browser testing", "stack.c.Tareas programadas": "Scheduled jobs", "stack.c.Wi-Fi empresarial": "Business Wi-Fi", "stack.crea": "Creative", "stack.db": "Databases", "stack.flow": "Workflow", "stack.lang": "Languages", "stack.net": "Networks & security", "stack.plat": "Platforms", "stack.srv": "Servers & cloud", "svc.api.h": "APIs and integrations", "svc.api.p": "I connect your system with online payments, WhatsApp, email, Google and other services.", "svc.api.t0": "REST API", "svc.api.t1": "Payments", "svc.asistentes.h": "AI assistants", "svc.asistentes.p": "They answer with your own business information, in writing or by voice, at any hour.", "svc.asistentes.t1": "Voice", "svc.asistentes.t2": "Your data", "svc.automatizacion.h": "Process automation", "svc.automatizacion.p": "Reports, alerts and tasks that run on their own: less manual work and fewer mistakes.", "svc.automatizacion.t0": "Reports", "svc.automatizacion.t1": "Alerts", "svc.automatizacion.t2": "Scheduled tasks", "svc.bd.h": "Databases", "svc.bd.p": "Design, tuning, major upgrades and backups on PostgreSQL and MariaDB.", "svc.bd.t2": "Tuning", "svc.bibliotecas.h": "Libraries and digital repositories", "svc.bibliotecas.p": "Koha for library catalogs and DSpace for institutional repositories.", "svc.bibliotecas.t2": "Catalogs", "svc.citas.h": "Appointments and bookings", "svc.citas.p": "Online scheduling for clinics, barbershops, salons and repair shops, with reminders and calendar sync.", "svc.citas.t0": "Scheduling", "svc.citas.t1": "Reminders", "svc.consultoria.h": "Technology consulting", "svc.consultoria.p": "I help you choose the right solution before you invest, without selling you what you don't need.", "svc.consultoria.t0": "Advice", "svc.consultoria.t1": "Planning", "svc.consultoria.t2": "Budget", "svc.consultorios.h": "Systems for clinics", "svc.consultorios.p": "Appointments, medical records, prescriptions and patient follow-up, with role-based access.", "svc.consultorios.t0": "Medical records", "svc.consultorios.t1": "Prescriptions", "svc.consultorios.t2": "Appointments", "svc.correos.h": "Bulk email campaigns", "svc.correos.p": "Personalized campaigns from Excel, with templates and bounce handling.", "svc.correos.t0": "Templates", "svc.correos.t2": "Bounces", "svc.crm.h": "CRM for your sales", "svc.crm.p": "All your customers and leads in one place, with follow-ups, reminders and WhatsApp.", "svc.crm.t0": "Leads", "svc.crm.t1": "Follow-up", "svc.dominios.h": "Domains, SSL and business email", "svc.dominios.p": "Domain registration, security certificate (the padlock) and email addresses with your brand's name.", "svc.dominios.t0": "Domain", "svc.dominios.t2": "Email @yourbrand", "svc.escolar.h": "School management", "svc.escolar.p": "Enrollment, schedules, grades, requests and digital credentials for schools and universities.", "svc.escolar.t0": "Enrollment", "svc.escolar.t1": "Grades", "svc.escolar.t2": "Requests", "svc.firewall.h": "Firewalls and remote access", "svc.firewall.p": "Protection for your network and secure connections (VPN) to work from anywhere.", "svc.firewall.t2": "Access control", "svc.hosting.h": "Hosting for websites and systems", "svc.hosting.p": "Your website or system online on managed servers: fast, secure and with someone who answers.", "svc.hosting.t0": "Managed", "svc.hosting.t1": "Fast", "svc.hosting.t2": "Secure", "svc.informes.h": "Technical reports", "svc.informes.p": "Clear documentation of systems, networks and reviews, ready to hand to management or to your clients.", "svc.informes.t0": "Documentation", "svc.informes.t1": "Diagrams", "svc.informes.t2": "Manuals", "svc.inventario.h": "Inventory and warehouses", "svc.inventario.p": "Stock per warehouse, purchasing, batches with expiry dates, transfers and counts with a scanner or the camera.", "svc.inventario.t0": "Stock", "svc.inventario.t1": "Purchasing", "svc.inventario.t2": "Expiry dates", "svc.juegos.h": "Games and 3D experiences", "svc.juegos.p": "Live games for events and contests, 3D scenes on the web and video games in Godot 4.", "svc.juegos.t0": "Live events", "svc.juegos.t1": "Web 3D", "svc.lms.h": "Learning platforms", "svc.lms.p": "Setup and administration of Moodle and Canvas LMS: courses, users, grades and backups.", "svc.lms.t2": "Online courses", "svc.logo.h": "Logo and visual identity", "svc.logo.p": "Logo, colors and style so your brand looks just as good everywhere.", "svc.logo.t1": "Colors", "svc.logo.t2": "Style", "svc.maps.h": "Google Maps and business profile", "svc.maps.p": "Get found on Google with your address, opening hours, photos and reviews.", "svc.maps.t1": "Reviews", "svc.maps.t2": "Local business", "svc.menu.h": "Digital menu and orders", "svc.menu.p": "Your menu on your customers' phones through a QR code, easy to update and with online ordering.", "svc.menu.t0": "QR code", "svc.menu.t1": "Orders", "svc.menu.t2": "Your brand", "svc.migraciones.h": "Migrations", "svc.migraciones.p": "Moving to a new server, a new host or the cloud, planned so no data is lost.", "svc.migraciones.t0": "Planned", "svc.migraciones.t1": "No data loss", "svc.migraciones.t2": "Cloud", "svc.monitoreo.h": "Monitoring and maintenance", "svc.monitoreo.p": "Round-the-clock monitoring, security updates and an immediate alert if anything goes down.", "svc.monitoreo.t1": "Updates", "svc.monitoreo.t2": "Alerts", "svc.movil.h": "Apps for phones and tablets", "svc.movil.p": "Systems designed for phones first: your team and customers use them from the browser, anywhere.", "svc.movil.t0": "Phone", "svc.movil.t1": "Tablet", "svc.movil.t2": "Desktop", "svc.nfc.h": "NFC cards and tags", "svc.nfc.p": "Tap a phone and it opens your website, social profiles, WhatsApp or reviews.", "svc.nfc.t1": "Reviews", "svc.nfc.t2": "Social", "svc.odoo.p": "Setup and administration of Odoo for sales, inventory, intranet and your company's operations.", "svc.odoo.t2": "Users", "svc.pos.h": "Point of sale", "svc.pos.p": "Counter sales, tables and kitchen tickets, cash closings and daily reports for restaurants and shops.", "svc.pos.t0": "Tables", "svc.pos.t1": "Kitchen tickets", "svc.pos.t2": "Cash closing", "svc.redes-sociales.h": "Social media management", "svc.redes-sociales.p": "Content calendar and scheduled posts on Facebook, Instagram and TikTok.", "svc.redes-sociales.t0": "Calendar", "svc.redes-sociales.t1": "Scheduling", "svc.redes-sociales.t2": "Content", "svc.redes.h": "Networks for offices and schools", "svc.redes.p": "Design and installation of structured cabling, business Wi-Fi, switches and VLANs.", "svc.redes.t0": "Cabling", "svc.registros.h": "QR registration and attendance", "svc.registros.p": "Event sign-ups, passes and attendance tracking with QR codes, validated on the spot.", "svc.registros.t0": "Events", "svc.registros.t1": "QR passes", "svc.registros.t2": "Attendance", "svc.respaldos.h": "Backups and recovery", "svc.respaldos.p": "Automatic copies of your data and a tested plan to restore it if something goes wrong.", "svc.respaldos.t0": "Automatic", "svc.respaldos.t1": "Recovery", "svc.respaldos.t2": "Contingency plan", "svc.seguridad.h": "Security reviews", "svc.seguridad.p": "A review of your website, system or server, with a findings report and the fixes applied.", "svc.seguridad.t0": "Audit", "svc.seguridad.t1": "Report", "svc.seguridad.t2": "Fixes", "svc.servidores.h": "Servers and virtualization", "svc.servidores.p": "Setup and administration of Linux and Windows servers, virtual machines and containers.", "svc.sistemas.h": "Custom web systems", "svc.sistemas.p": "Software built around the way your business works: users, permissions, reports and dashboards.", "svc.sistemas.t0": "Dashboards", "svc.sistemas.t1": "Roles & permissions", "svc.sistemas.t2": "Reports", "svc.soporte.h": "Tech support", "svc.soporte.p": "Help desk, computers, printers and networks, remotely or on-site in Mexico City.", "svc.soporte.t0": "Remote", "svc.soporte.t1": "On-site", "svc.soporte.t2": "Help desk", "svc.tienda.h": "Online stores", "svc.tienda.p": "Catalog, cart and card payments, with every new order sent to your inbox.", "svc.tienda.t0": "Cart", "svc.tienda.t1": "Online payments", "svc.tienda.t2": "Orders", "svc.videos.h": "Social media videos", "svc.videos.p": "Promos, tutorials and video manuals, with captions and your brand identity.", "svc.videos.t2": "Captions", "svc.web.h": "Websites and landing pages", "svc.web.p": "Fast, mobile-ready and built to show up on Google. To present your business and win new customers.", "svc.web.t0": "Custom design", "svc.web.t2": "Forms", "svc.whatsapp.h": "WhatsApp bots", "svc.whatsapp.p": "They serve your customers 24/7: answer questions, collect their details and book appointments.", "svc.whatsapp.t1": "Bookings", "svc.whatsapp.t2": "Leads", "svc.wordpress.p": "Websites and blogs you can update yourself, always up to date and protected.", "svc.wordpress.t1": "Self-managed", "svc.wordpress.t2": "Up to date", "tecnologias.h2": "Tech stack", "tecnologias.lead": "Everything listed here has been used in production systems, not just in tutorials.", "why.0.h": "Everything in one place", "why.0.p": "Design, code, servers and support with one person in charge: nothing gets lost between vendors.", "why.1.h": "Tested before delivery", "why.1.p": "Every change is tested under real conditions before I call it done.", "why.2.h": "Security from day one", "why.2.p": "Certificates, permissions, backups and updates from the very first day.", "why.3.h": "Direct contact", "why.3.p": "You talk to the person who builds your project. I reply within one business day."};
+  const UI = {
+    es: {
+      copied: 'Correo copiado.',
+      copyFail: 'No se pudo copiar. Escribe a ',
+      sent: 'Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escribe a ',
+      subject: 'Proyecto',
+      fName: 'Nombre',
+      fEmail: 'Correo',
+      fService: 'Servicio',
+      langCode: 'EN',
+      langHint: ' (switch to English)',
+      langAttr: 'en',
+    },
+    en: {
+      copied: 'Email copied.',
+      copyFail: "Couldn't copy it. Write to ",
+      sent: "Your email app opened with the message ready. If it didn't, write to ",
+      subject: 'Project',
+      fName: 'Name',
+      fEmail: 'Email',
+      fService: 'Service',
+      langCode: 'ES',
+      langHint: ' (cambiar a español)',
+      langAttr: 'es',
+    },
+  };
+  const EMAIL = ['luisrosasgom', 'gmail.com'].join('@');
+  const root = document.documentElement;
+  const saved = {
+    get() { try { return localStorage.getItem('lrg-lang'); } catch { return null; } },
+    set(v) { try { localStorage.setItem('lrg-lang', v); } catch { /* sin almacenamiento */ } },
+  };
+  let lang = 'es';
+
+  /* ---------- Menú: en línea si cabe, en ventana emergente si no ---------- */
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const menuButton = header.querySelector('.menu-button');
+  // Respaldo para navegadores sin popover: el botón abre y cierra el menú con una clase.
+  const hasPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+  const isOpen = () => (hasPopover ? menu.matches(':popover-open') : menu.classList.contains('is-open'));
+  const openMenu = () => {
+    if (hasPopover) menu.showPopover();
+    else { menu.classList.add('is-open'); menuButton.setAttribute('aria-expanded', 'true'); }
+  };
+  const closeMenu = () => {
+    if (hasPopover) menu.hidePopover();
+    else { menu.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); }
+  };
+  if (!hasPopover) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.addEventListener('click', () => (isOpen() ? closeMenu() : openMenu()));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { closeMenu(); menuButton.focus(); } });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !menu.contains(e.target) && !menuButton.contains(e.target)) closeMenu();
+    });
+  }
+  let lastWidth = 0;
+  function layout(force = false) {
+    const width = inner.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!force && !wide && width <= lastWidth) { lastWidth = width; return; }
+    lastWidth = width;
+    const wasOpen = isOpen();
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen && hasPopover) menu.showPopover();
+    } else if (!hasPopover) {
+      closeMenu();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  }
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(header);
+  ro.observe(menu);
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('a') && isOpen() && !header.classList.contains('is-wide')) closeMenu();
+  });
+
+  /* ---------- Sección actual en el menú ---------- */
+  const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+  const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      navLinks.forEach((a) => a.removeAttribute('aria-current'));
+      byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+
+  /* ---------- Idioma ---------- */
+  const langBtn = document.getElementById('lang-toggle');
+  const langCode = langBtn.querySelector('.lang-code');
+  const langHint = langBtn.querySelector('.lang-hint');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const esTitle = document.title;
+  const esDesc = metaDesc ? metaDesc.content : '';
+  const textOrig = new WeakMap();
+  const attrOrig = new WeakMap();
+  function applyLang(next) {
+    lang = next === 'en' ? 'en' : 'es';
+    const en = lang === 'en';
+    for (const el of document.querySelectorAll('[data-i18n]')) {
+      if (!textOrig.has(el)) textOrig.set(el, el.textContent);
+      const v = en ? EN[el.dataset.i18n] : textOrig.get(el);
+      if (v != null) el.textContent = v;
+    }
+    for (const el of document.querySelectorAll('[data-i18n-attr]')) {
+      if (!attrOrig.has(el)) attrOrig.set(el, {});
+      const orig = attrOrig.get(el);
+      for (const pair of el.dataset.i18nAttr.split(';')) {
+        const [attr, key] = pair.split(':');
+        if (!(attr in orig)) orig[attr] = el.getAttribute(attr);
+        const v = en ? EN[key] : orig[attr];
+        if (v != null) el.setAttribute(attr, v);
+      }
+    }
+    root.lang = en ? 'en' : 'es-MX';
+    document.title = en ? EN['meta.title'] : esTitle;
+    if (metaDesc) metaDesc.content = en ? EN['meta.desc'] : esDesc;
+    const ui = UI[lang];
+    langBtn.lang = ui.langAttr;
+    langCode.textContent = ui.langCode;
+    langHint.textContent = ui.langHint;
+    lastWidth = 0;
+    layout(true);
+  }
+  langBtn.hidden = false;
+  langBtn.addEventListener('click', () => {
+    const next = lang === 'en' ? 'es' : 'en';
+    applyLang(next);
+    saved.set(next);
+  });
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  const initial = fromUrl === 'en' || fromUrl === 'es' ? fromUrl : saved.get();
+  if (initial === 'en') applyLang('en');
+  else layout(true);
+
+  /* ---------- Copiar el correo ---------- */
+  const copyBtn = document.getElementById('copy-email');
+  const copyStatus = document.getElementById('copy-status');
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        copyStatus.textContent = UI[lang].copied;
+      } catch {
+        copyStatus.textContent = UI[lang].copyFail + EMAIL;
+      }
+    });
+  }
+
+  /* ---------- Formulario: errores sólo después de usar el campo ---------- */
+  const form = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  if (form) {
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.className = 'visually-hidden';
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+    const spokenText = (node) => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+      return copy.textContent.replace(/\s+/g, ' ').trim();
+    };
+    const announceError = (el) => {
+      const error = document.getElementById(el.dataset.error);
+      if (!error) return;
+      const label = el.labels && el.labels[0] ? `${spokenText(el.labels[0])}: ` : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 500);
+    };
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    const syncAria = (el, announce = false) => {
+      if (!el.matches || !el.matches('input, select, textarea')) return;
+      const invalid = el.matches(':user-invalid');
+      if (invalid) {
+        if (announce && !announced.has(el)) { announceError(el); announced.add(el); }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) { clearTimeout(announceTimer); announcer.textContent = ''; }
+      }
+    };
+    form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+    form.addEventListener('blur', (e) => syncAria(e.target, true), true);
+    form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) syncAria(e.target); });
+    form.addEventListener('change', (e) => syncAria(e.target, true), true);
+    form.addEventListener('invalid', (e) => { announced.add(e.target); syncAria(e.target); }, true);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ui = UI[lang];
+      const data = new FormData(form);
+      const sel = form.elements.servicio;
+      const service = sel && sel.value ? sel.selectedOptions[0].textContent.trim() : '';
+      const name = String(data.get('nombre') || '').trim();
+      const subject = `LRG · ${service || ui.subject} · ${name}`;
+      const body = `${ui.fName}: ${name}\n${ui.fEmail}: ${String(data.get('correo') || '').trim()}\n` +
+        `${ui.fService}: ${service || '—'}\n\n${String(data.get('mensaje') || '').trim()}`;
+      formStatus.textContent = ui.sent + EMAIL + '.';
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
+  /* ---------- Botones que eligen el servicio en el formulario ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-servicio]');
+    if (a && form && form.elements.servicio) form.elements.servicio.value = a.dataset.servicio;
+  });
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
