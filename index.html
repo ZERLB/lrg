@@ -81,7 +81,6 @@
   --accent: light-dark(#b23a1a, #ff7d55);
   --ok: light-dark(#2f6b3a, #7fcf8e);
   --warn: light-dark(#8a5a00, #e7b65a);
-  --danger: light-dark(#b3261e, #ff8f85);
   --serif: "LRG Serif", ui-serif, Georgia, "Times New Roman", serif;
   --sans: "LRG Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "LRG Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -178,7 +177,6 @@ ul, ol, dl, dd, figure { margin: 0; }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-ink:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-.btn-sm { min-height: 2.35rem; padding: 0.4rem 0.85rem; font-size: 0.9rem; }
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -301,7 +299,6 @@ ul, ol, dl, dd, figure { margin: 0; }
   cursor: pointer;
 }
 .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
-@media (max-width: 26rem) { .header-cta { display: none; } }
 
 /* Portada */
 .hero { padding-block: clamp(2.75rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
@@ -431,7 +428,6 @@ ul, ol, dl, dd, figure { margin: 0; }
 .plan-for { color: var(--muted); font-size: 0.95rem; }
 .plan-plus { margin-block-start: 0.3rem; color: var(--ink-2); font: 400 0.78rem/1.4 var(--mono); }
 .plan .dash { margin-block-start: 0.3rem; }
-.plan .link-arrow { margin-block-start: auto; padding-block-start: 0.9rem; }
 .note { margin-block-start: 1.4rem; color: var(--muted); font-size: 0.95rem; }
 
 /* Proyectos */
@@ -508,64 +504,6 @@ ul, ol, dl, dd, figure { margin: 0; }
   }
 }
 
-/* Contacto */
-.contact { display: grid; gap: 2.5rem; }
-@media (min-width: 72rem) { .contact { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3.5rem; align-items: start; } }
-.mail-big {
-  display: inline;
-  font: 500 clamp(1.55rem, 1.1rem + 1.9vw, 2.3rem)/1.15 var(--serif);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 0.18em;
-}
-.mail-big:hover { color: var(--accent); }
-.mail-big .icon { display: inline-block; width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; vertical-align: -0.04em; }
-.info { margin-block: 1.75rem 1.25rem; border-block-start: 1px solid var(--rule); }
-.info div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-block-end: 1px solid var(--rule); }
-.info dt { color: var(--muted); font: 400 0.8rem/1.75 var(--mono); }
-.copy-status { min-height: 1.5rem; margin-block-start: 0.6rem; color: var(--ok); font-size: 0.9rem; font-weight: 600; }
-
-.form-card { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--ink); background: var(--card); }
-.form-grid { display: grid; gap: 1.15rem; }
-@media (min-width: 40rem) { .form-grid { grid-template-columns: 1fr 1fr; } .field-full { grid-column: 1 / -1; } }
-.field { display: grid; gap: 0.35rem; align-content: start; }
-.field label { font-size: 0.93rem; font-weight: 600; }
-.hint { color: var(--muted); font-size: 0.84rem; }
-input, select, textarea {
-  width: 100%;
-  min-height: 2.95rem;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--rule);
-  border-block-end-color: var(--ink-2);
-  border-radius: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-}
-textarea { min-height: 8.5rem; resize: vertical; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-:is(input, select, textarea):user-invalid { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, var(--paper)); }
-:is(input, select, textarea):user-valid { border-color: var(--ok); }
-.error-msg { display: none; align-items: center; gap: 0.45rem; color: var(--danger); font-size: 0.86rem; font-weight: 600; }
-:is(input, select, textarea):user-invalid + .error-msg { display: flex; }
-.err-ico {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: var(--danger);
-  color: var(--paper);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.form-foot { display: grid; gap: 0.75rem; justify-items: start; }
-.form-note { color: var(--muted); font-size: 0.85rem; }
-.form-status { color: var(--ok); font-size: 0.9rem; font-weight: 600; }
-.form-status:empty, .copy-status:empty { display: none; }
-
 /* Pie */
 .site-footer { padding-block: 2.5rem 3rem; border-block-start: 2px solid var(--ink); }
 .footer-inner { display: grid; gap: 1.25rem; }
@@ -585,7 +523,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 </head>
 <body>
 <a class="skip-link" href="#contenido"><span data-i18n="skip">Saltar al contenido</span></a>
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></svg>
 <header class="site-header">
   <div class="header-inner container">
     <a class="brand" href="#inicio"><span class="brand-word">LRG</span><span class="brand-tag" data-i18n="brand.tag">desarrollo · hosting · infraestructura</span></a>
@@ -598,12 +536,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         <li><a href="#proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li>
         <li><a href="#tecnologias"><span data-i18n="nav.tecnologias">Tecnologías</span></a></li>
         <li><a href="#proceso"><span data-i18n="nav.proceso">Proceso</span></a></li>
-        <li><a href="#contacto"><span data-i18n="nav.contacto">Contacto</span></a></li>
       </ul>
     </nav>
     <div class="header-actions">
       <button class="lang-toggle" id="lang-toggle" type="button" lang="en" hidden><span class="lang-code">EN</span><span class="visually-hidden lang-hint"> (switch to English)</span></button>
-      <a class="btn btn-ink btn-sm header-cta" href="#contacto"><span data-i18n="nav.cta">Escríbeme</span></a>
     </div>
   </div>
 </header>
@@ -616,8 +552,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <div class="hero-copy">
         <p class="lead" data-i18n="hero.lead">Páginas web, sistemas a la medida, CRM, tiendas en línea, puntos de venta y asistentes con inteligencia artificial. Y también lo que hay detrás: hosting, dominio, servidores, red y soporte. Una sola persona de principio a fin.</p>
         <div class="hero-ctas">
-          <a class="btn btn-ink" href="#contacto"><span data-i18n="hero.cta1">Cuéntame tu proyecto</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          <a class="link-arrow" href="#crm"><span data-i18n="hero.cta3">Ver el CRM</span></a>
+          <a class="btn btn-ink" href="#crm"><span data-i18n="hero.cta3">Ver el CRM</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
           <a class="link-arrow" href="#servicios"><span data-i18n="hero.cta2">Ver los 40 servicios</span></a>
         </div>
       </div>
@@ -655,7 +590,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         <li><span data-i18n="crm.f7">Usuarios con roles y permisos</span></li>
         <li><span data-i18n="crm.f8">Desde la computadora o el celular</span></li>
       </ul>
-      <a class="btn btn-ink" href="#contacto" data-servicio="crm"><span data-i18n="crm.cta">Quiero mi CRM</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       <figure class="mock">
         <div class="mock-frame" role="img" aria-label="Ejemplo de un CRM: embudo de ventas con prospectos por etapa" data-i18n-attr="aria-label:crm.mock">
           <div class="mock-top"><span class="mock-title" data-i18n="crm.mtitle">Embudo de ventas</span><span class="mock-kpi"><span><span data-i18n="crm.k1">Prospectos activos</span> <b>8</b></span><span><span data-i18n="crm.k2">En propuesta</span> <b>$47,400</b></span><span><span data-i18n="crm.k3">Ganado este mes</span> <b>$28,200</b></span></span></div>
@@ -926,19 +860,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         <h3 data-i18n="host.p1.h">Página</h3>
         <p class="plan-for" data-i18n="host.p1.for">Para tu página web o landing page</p>
         <ul class="dash"><li><span data-i18n="host.p1.i0">Hosting rápido y seguro</span></li><li><span data-i18n="host.p1.i1">Dominio y certificado SSL</span></li><li><span data-i18n="host.p1.i2">Correo con tu marca</span></li><li><span data-i18n="host.p1.i3">Respaldos automáticos</span></li></ul>
-        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="plan">
         <h3 data-i18n="host.p2.h">Sistema</h3>
         <p class="plan-for" data-i18n="host.p2.for">Para sistemas, tiendas en línea y CRM</p>
         <p class="plan-plus" data-i18n="host.p2.plus">Todo lo de Página, más:</p><ul class="dash"><li><span data-i18n="host.p2.i0">Base de datos administrada</span></li><li><span data-i18n="host.p2.i1">Monitoreo 24/7</span></li><li><span data-i18n="host.p2.i2">Actualizaciones de seguridad</span></li><li><span data-i18n="host.p2.i3">Soporte directo</span></li></ul>
-        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="plan">
         <h3 data-i18n="host.p3.h">Servidor administrado</h3>
         <p class="plan-for" data-i18n="host.p3.for">Para empresas y escuelas</p>
         <ul class="dash"><li><span data-i18n="host.p3.i0">Servidor dedicado o virtual</span></li><li><span data-i18n="host.p3.i1">Red, firewall y VPN</span></li><li><span data-i18n="host.p3.i2">Respaldos y plan de recuperación</span></li><li><span data-i18n="host.p3.i3">Soporte prioritario</span></li></ul>
-        <a class="link-arrow" href="#contacto" data-servicio="hosting"><span data-i18n="host.cta">Pedir cotización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       </article>
       </div>
       <p class="note" data-i18n="host.note">El precio depende de lo que necesites: te mando la cotización por escrito.</p>
@@ -1102,10 +1033,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     <header class="sec-head">
       <p class="sec-n" aria-hidden="true">07</p>
       <h2 id="preguntas-h" data-i18n="preguntas.h2">Preguntas frecuentes</h2>
-      <p class="sec-lead" data-i18n="preguntas.lead">Y si tu duda no está aquí, escríbeme.</p>
     </header>
     <div class="sec-body faq">
-        <details><summary data-i18n="faq.0.q">¿Cuánto cuesta un proyecto?</summary><p data-i18n="faq.0.a">Depende de lo que necesites. Cuéntame tu idea y te mando una cotización por escrito, sin compromiso.</p></details>
+        <details><summary data-i18n="faq.0.q">¿Cuánto cuesta un proyecto?</summary><p data-i18n="faq.0.a">Depende de lo que necesites. La cotización va por escrito y sin compromiso.</p></details>
         <details><summary data-i18n="faq.1.q">¿Cuánto tiempo tarda?</summary><p data-i18n="faq.1.a">Una página sencilla puede estar lista en pocos días; un sistema a la medida, en algunas semanas. Las fechas van por escrito en la propuesta.</p></details>
         <details><summary data-i18n="faq.2.q">¿Puedo empezar con algo pequeño?</summary><p data-i18n="faq.2.a">Sí. Podemos empezar con una página o un solo módulo y crecer después, sin rehacer lo que ya funciona.</p></details>
         <details><summary data-i18n="faq.3.q">¿También te encargas del hosting y el dominio?</summary><p data-i18n="faq.3.a">Sí: registro del dominio, hosting, certificado de seguridad, correo con tu marca, respaldos y monitoreo.</p></details>
@@ -1114,94 +1044,30 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     </div>
   </div>
 </section>
-<section class="section section-alt" id="contacto" aria-labelledby="contacto-h">
-  <div class="container sec-grid">
-    <header class="sec-head">
-      <p class="sec-n" aria-hidden="true">08</p>
-      <h2 id="contacto-h" data-i18n="contacto.h2">Contacto</h2>
-      <p class="sec-lead" data-i18n="contacto.lead">Cuéntame qué necesitas y te respondo en menos de un día hábil con una propuesta clara.</p>
-    </header>
-    <div class="sec-body contact">
-      <div class="contact-copy">
-        <a class="mail-big" href="mailto:luisrosasgom@gmail.com?subject=LRG"><span data-i18n="contacto.mail">Escríbeme un correo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-        <dl class="info">
-          <div><dt data-i18n="contacto.i1">Ubicación</dt><dd data-i18n="contacto.i1v">Ciudad de México · también a distancia</dd></div>
-          <div><dt data-i18n="contacto.i2">Respuesta</dt><dd data-i18n="contacto.i2v">En menos de un día hábil</dd></div>
-          <div><dt data-i18n="contacto.i3">Cotización</dt><dd data-i18n="contacto.i3v">Por escrito y sin compromiso</dd></div>
-        </dl>
-        <button class="btn btn-sm" id="copy-email" type="button" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span data-i18n="contacto.copy">Copiar el correo</span></button>
-        <p class="copy-status" id="copy-status" role="status"></p>
-      </div>
-      <form class="form-card form-grid" id="contact-form" action="mailto:luisrosasgom@gmail.com" method="post" enctype="text/plain">
-        <div class="field">
-          <label for="f-nombre"><span data-i18n="f.nombre">Nombre</span></label>
-          <span class="hint" id="h-nombre" data-i18n="f.h.nombre">Tu nombre o el de tu negocio</span>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="h-nombre" data-error="e-nombre">
-          <p class="error-msg" id="e-nombre"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.nombre">Escribe tu nombre.</span></p>
-        </div>
-        <div class="field">
-          <label for="f-correo"><span data-i18n="f.correo">Correo</span></label>
-          <span class="hint" id="h-correo" data-i18n="f.h.correo">Formato: tu@correo.com</span>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="h-correo" data-error="e-correo">
-          <p class="error-msg" id="e-correo"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.correo">Escribe un correo con el formato tu@correo.com.</span></p>
-        </div>
-        <div class="field field-full">
-          <label for="f-servicio"><span data-i18n="f.servicio">¿Qué necesitas?</span></label>
-          <select id="f-servicio" name="servicio"><option value="" data-i18n="f.opt.none">Elige una opción (opcional)</option><option value="web" data-i18n="f.opt.web">Página web</option><option value="sistema" data-i18n="f.opt.sistema">Sistema a la medida</option><option value="crm">CRM</option><option value="tienda" data-i18n="f.opt.tienda">Tienda en línea</option><option value="pos" data-i18n="f.opt.pos">Punto de venta o inventario</option><option value="ia" data-i18n="f.opt.ia">Asistente con IA o bot de WhatsApp</option><option value="hosting" data-i18n="f.opt.hosting">Hosting, dominio o servidores</option><option value="redes" data-i18n="f.opt.redes">Redes o seguridad</option><option value="contenido" data-i18n="f.opt.contenido">Videos o redes sociales</option><option value="otro" data-i18n="f.opt.otro">Otra cosa</option></select>
-        </div>
-        <div class="field field-full">
-          <label for="f-mensaje"><span data-i18n="f.mensaje">Cuéntame tu proyecto</span></label>
-          <textarea id="f-mensaje" name="mensaje" rows="5" required data-error="e-mensaje"></textarea>
-          <p class="error-msg" id="e-mensaje"><span class="err-ico" role="img" aria-label="Error">!</span><span data-i18n="f.e.mensaje">Escribe unas líneas sobre tu proyecto.</span></p>
-        </div>
-        <div class="field-full form-foot">
-          <button class="btn btn-ink" type="submit"><span data-i18n="f.enviar">Enviar mensaje</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
-          <p class="form-note" data-i18n="f.nota">Se abre tu correo con el mensaje listo; esta página no guarda nada.</p>
-          <p class="form-status" id="form-status" role="status"></p>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
     <p class="footer-brand"><span class="brand-word">LRG</span><span data-i18n="foot.tag">Desarrollo, hosting e infraestructura.</span></p>
-    <ul class="footer-links"><li><a href="#crm"><span>CRM</span></a></li><li><a href="#servicios"><span data-i18n="nav.servicios">Servicios</span></a></li><li><a href="#hosting"><span>Hosting</span></a></li><li><a href="#proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li><li><a href="#tecnologias"><span data-i18n="nav.tecnologias">Tecnologías</span></a></li><li><a href="#proceso"><span data-i18n="nav.proceso">Proceso</span></a></li><li><a href="#contacto"><span data-i18n="nav.contacto">Contacto</span></a></li><li><a href="#inicio"><span data-i18n="foot.top">Arriba</span></a></li></ul>
+    <ul class="footer-links"><li><a href="#crm"><span>CRM</span></a></li><li><a href="#servicios"><span data-i18n="nav.servicios">Servicios</span></a></li><li><a href="#hosting"><span>Hosting</span></a></li><li><a href="#proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li><li><a href="#tecnologias"><span data-i18n="nav.tecnologias">Tecnologías</span></a></li><li><a href="#proceso"><span data-i18n="nav.proceso">Proceso</span></a></li><li><a href="#inicio"><span data-i18n="foot.top">Arriba</span></a></li></ul>
     <p class="footer-legal">© <span id="year">2026</span> LRG · <span data-i18n="foot.legal">Ciudad de México. Sin rastreadores ni cookies.</span></p>
   </div>
 </footer>
 <script>
 (() => {
   'use strict';
-  const EN = {"also.0": "Applicant registration", "also.1": "QR attendance", "also.2": "Campus cafeteria", "also.3": "Graduation receipts", "also.4": "WordPress outreach portal", "also.5": "Bulk email from Excel", "also.h": "I've also built:", "brand.tag": "development · hosting · infrastructure", "cat.dev": "Development", "cat.host": "Hosting & servers", "cat.ia": "AI & automation", "cat.marca": "Brand & content", "cat.plat": "Platforms", "cat.red": "Networks & security", "cat.soporte": "Support", "cert.3": "Cybersecurity and ethical hacking", "cert.4": "B.S. in Computer Systems Engineering", "certs.h": "Education and certifications", "contacto.copy": "Copy the email address", "contacto.h2": "Contact", "contacto.i1": "Location", "contacto.i1v": "Mexico City · remote work too", "contacto.i2": "Reply", "contacto.i2v": "Within one business day", "contacto.i3": "Quote", "contacto.i3v": "In writing, no strings attached", "contacto.lead": "Tell me what you need and I'll reply within one business day with a clear proposal.", "contacto.mail": "Send me an email", "crm.c1": "New", "crm.c1.d0": "Flower shop", "crm.c1.d1": "Hardware store", "crm.c1.t1": "Website", "crm.c2": "Follow-up", "crm.c2.d0": "Dental clinic", "crm.c2.d1": "Gym", "crm.c2.t0": "Call today", "crm.c2.t1": "Email", "crm.c3": "Proposal", "crm.c3.d0": "Taco shop", "crm.c3.d1": "School", "crm.c3.t0": "Quote", "crm.c3.t1": "Meeting", "crm.c4": "Won", "crm.c4.d0": "Beauty salon", "crm.c4.d1": "Repair shop", "crm.c4.t0": "Closed", "crm.c4.t1": "Closed", "crm.caption": "This is what a sales pipeline looks like. The businesses and figures are examples.", "crm.cta": "I want my CRM", "crm.f1": "Customers and leads with their full history", "crm.f2": "Sales pipeline by stage", "crm.f3": "Tasks, follow-ups and reminders", "crm.f4": "WhatsApp and email connected", "crm.f5": "Quotes and orders", "crm.f6": "Team reports and goals", "crm.f7": "Users with roles and permissions", "crm.f8": "From your computer or your phone", "crm.goal": "Monthly goal", "crm.h2": "Custom CRM", "crm.k1": "Active leads", "crm.k2": "In proposal", "crm.k3": "Won this month", "crm.lead": "Built around the way you sell, not the other way around: know where every customer stands, who is following up and how much you'll close this month.", "crm.mock": "Sample CRM: sales pipeline with leads by stage", "crm.mtitle": "Sales pipeline", "estado.demo": "Ready for your brand", "estado.dev": "In development", "estado.oss": "Open source", "estado.priv": "Private", "estado.prod": "In production", "estado.proto": "Prototype", "f.correo": "Email", "f.e.correo": "Enter an email address in the format you@example.com.", "f.e.mensaje": "Please write a few lines about your project.", "f.e.nombre": "Please enter your name.", "f.enviar": "Send message", "f.h.correo": "Format: you@example.com", "f.h.nombre": "Your name or your business's name", "f.mensaje": "Tell me about your project", "f.nombre": "Name", "f.nota": "Your email app opens with the message ready; this page stores nothing.", "f.opt.contenido": "Videos or social media", "f.opt.hosting": "Hosting, domain or servers", "f.opt.ia": "AI assistant or WhatsApp bot", "f.opt.none": "Choose an option (optional)", "f.opt.otro": "Something else", "f.opt.pos": "Point of sale or inventory", "f.opt.redes": "Networks or security", "f.opt.sistema": "Custom system", "f.opt.tienda": "Online store", "f.opt.web": "Website", "f.servicio": "What do you need?", "faq.0.a": "It depends on what you need. Tell me your idea and I'll send you a written quote, no strings attached.", "faq.0.q": "How much does a project cost?", "faq.1.a": "A simple website can be ready in a few days; a custom system, in a few weeks. The dates go in writing in the proposal.", "faq.1.q": "How long does it take?", "faq.2.a": "Yes. We can start with a website or a single module and grow later, without redoing what already works.", "faq.2.q": "Can I start small?", "faq.3.a": "Yes: domain registration, hosting, security certificate, branded email, backups and monitoring.", "faq.3.q": "Do you also handle hosting and the domain?", "faq.4.a": "Yes. There are support plans for updates, improvements and help whenever you need it.", "faq.4.q": "Do you offer maintenance after launch?", "faq.5.a": "Yes. I work remotely with clients anywhere; in Mexico City, on-site as well.", "faq.5.q": "Do you work outside Mexico City?", "foot.legal": "Mexico City. No trackers, no cookies.", "foot.tag": "Development, hosting and infrastructure.", "foot.top": "Back to top", "hero.cta1": "Tell me about your project", "hero.cta2": "See all 40 services", "hero.cta3": "See the CRM", "hero.h1": "I build software for businesses and make sure it keeps running.", "hero.kicker": "LRG · Mexico City · remote work too", "hero.lead": "Websites, custom systems, CRMs, online stores, point of sale and AI assistants. And everything behind them: hosting, domains, servers, networks and support. One person from start to finish.", "hero.s1": "systems built", "hero.s2": "users in production", "hero.s3": "years in production", "host.cta": "Ask for a quote", "host.note": "Pricing depends on what you need: I'll send you a written quote.", "host.p1.for": "For your website or landing page", "host.p1.h": "Website", "host.p1.i0": "Fast, secure hosting", "host.p1.i1": "Domain and SSL certificate", "host.p1.i2": "Branded email", "host.p1.i3": "Automatic backups", "host.p2.for": "For systems, online stores and CRMs", "host.p2.h": "System", "host.p2.i0": "Managed database", "host.p2.i1": "24/7 monitoring", "host.p2.i2": "Security updates", "host.p2.i3": "Direct support", "host.p2.plus": "Everything in Website, plus:", "host.p3.for": "For companies and schools", "host.p3.h": "Managed server", "host.p3.i0": "Dedicated or virtual server", "host.p3.i1": "Network, firewall and VPN", "host.p3.i2": "Backups and a recovery plan", "host.p3.i3": "Priority support", "hosting.h2": "Hosting & servers", "hosting.lead": "I take care of the server, the domain, security and backups. You take care of your business.", "index.h": "Service index", "index.label": "Service areas", "meta.desc": "Websites, custom systems, CRMs, online stores, point of sale, AI assistants, hosting, servers and networks. One person from start to finish.", "meta.title": "LRG · Development, CRM, hosting and infrastructure", "nav.contacto": "Contact", "nav.cta": "Write to me", "nav.label": "Main", "nav.menu": "Menu", "nav.proceso": "Process", "nav.proyectos": "Projects", "nav.servicios": "Services", "nav.tecnologias": "Tech stack", "paso.0.h": "We talk", "paso.0.p": "You tell me what you need and I tell you honestly what makes sense.", "paso.1.h": "Proposal", "paso.1.p": "Scope, timeline and cost in writing, with no fine print.", "paso.2.h": "Build", "paso.2.p": "Progress you can see and try from the very beginning.", "paso.3.h": "Testing and launch", "paso.3.p": "I test it for real before delivery and launch it with your domain and security.", "paso.4.h": "Support", "paso.4.p": "I stay with you for maintenance, improvements and backups.", "preguntas.h2": "FAQ", "preguntas.lead": "And if your question isn't here, just write to me.", "proceso.h2": "How I work", "proceso.lead": "A clear process, with progress you see from the start and dates in writing.", "proj.agent-desktop.p": "Two fixes with tests, merged into the project in PRs #800 and #803 with co-author credit.", "proj.asistente.h": "AI voice assistant", "proj.asistente.p": "Serves a university community, with Google sign-in and spoken answers.", "proj.bd.h": "Major database upgrade", "proj.bd.p": "Database engine upgrade for production systems, with every application verified and a technical report.", "proj.campos.h": "Clinical placements", "proj.campos.p": "Assignment of clinical sites for Medicine and Nursing: cycles, groups, GPA-based selection, swaps and reports.", "proj.clinico.h": "Clinical records and appointments", "proj.clinico.p": "Campus clinic: appointments, medical records, prescriptions and follow-up, with role-based access.", "proj.escolar.h": "University student management", "proj.escolar.p": "Enrollment, schedules, QR student ID, requests, grades and certificates for students and registrar staff. 2,000+ users.", "proj.evaluacion.h": "Educational assessment", "proj.evaluacion.p": "Authoring and review of exam questions, with teacher assignment, working sessions, minutes and logs.", "proj.juego.h": "Live quiz game", "proj.juego.p": "TV-show-style contest for events: big-screen board, keyboard operator, final round and QR registration.", "proj.negocios.h": "Business systems", "proj.negocios.p": "Point of sale for restaurants, inventory for distributors, and platforms for bookings, digital menus and repair shops, each business with its own brand.", "proj.pagos.h": "Websites with online payments", "proj.pagos.p": "Sales websites with a quote builder, cart, card payments, an AI assistant and order notifications.", "proj.simulador.h": "3D clinical simulator", "proj.simulador.p": "A 3D virtual patient with fictional clinical cases and instructor-led sessions.", "proj.socioemocional.h": "AI social-emotional platform", "proj.socioemocional.p": "Step-by-step student support with an AI companion, surveys and dashboards for teachers and schools.", "proj.suite.h": "Suite of 7 internal apps", "proj.suite.p": "Warehouse and procurement, help desk, tickets, equipment and A/V loans, and QR-based support.", "proj.tag.Bases de datos": "Databases", "proj.tag.IA": "AI", "proj.tag.Informe técnico": "Technical report", "proj.tag.Pagos en línea": "Online payments", "proj.tag.Tiempo real": "Real time", "proj.tag.Voz": "Voice", "proj.tramites.h": "Academic and administrative workflows", "proj.tramites.p": "Complete rewrite in TypeScript: grade records, social service, graduate programs, graduation and digital credentials.", "proj.videojuego.h": "Open-world video game", "proj.videojuego.p": "Set in Mexico with a PlayStation 1 look: low-res graphics, shaders and level design.", "proyectos.h2": "Projects", "proyectos.lead": "Most of it is private code, so each project is described by what it does rather than by its name.", "servicios.h2": "Services", "servicios.lead": "40 services in 7 areas. If what you need isn't listed, ask me: it can almost always be done.", "skip": "Skip to content", "stack.back": "Backend & APIs", "stack.c.3D en la web": "Web 3D", "stack.c.Herramientas de video": "Video tools", "stack.c.Pruebas en navegador": "Browser testing", "stack.c.Tareas programadas": "Scheduled jobs", "stack.c.Wi-Fi empresarial": "Business Wi-Fi", "stack.crea": "Creative", "stack.db": "Databases", "stack.flow": "Workflow", "stack.lang": "Languages", "stack.net": "Networks & security", "stack.plat": "Platforms", "stack.srv": "Servers & cloud", "svc.api.h": "APIs and integrations", "svc.api.p": "I connect your system with online payments, WhatsApp, email, Google and other services.", "svc.api.t0": "REST API", "svc.api.t1": "Payments", "svc.asistentes.h": "AI assistants", "svc.asistentes.p": "They answer with your own business information, in writing or by voice, at any hour.", "svc.asistentes.t1": "Voice", "svc.asistentes.t2": "Your data", "svc.automatizacion.h": "Process automation", "svc.automatizacion.p": "Reports, alerts and tasks that run on their own: less manual work and fewer mistakes.", "svc.automatizacion.t0": "Reports", "svc.automatizacion.t1": "Alerts", "svc.automatizacion.t2": "Scheduled tasks", "svc.bd.h": "Databases", "svc.bd.p": "Design, tuning, major upgrades and backups on PostgreSQL and MariaDB.", "svc.bd.t2": "Tuning", "svc.bibliotecas.h": "Libraries and digital repositories", "svc.bibliotecas.p": "Koha for library catalogs and DSpace for institutional repositories.", "svc.bibliotecas.t2": "Catalogs", "svc.citas.h": "Appointments and bookings", "svc.citas.p": "Online scheduling for clinics, barbershops, salons and repair shops, with reminders and calendar sync.", "svc.citas.t0": "Scheduling", "svc.citas.t1": "Reminders", "svc.consultoria.h": "Technology consulting", "svc.consultoria.p": "I help you choose the right solution before you invest, without selling you what you don't need.", "svc.consultoria.t0": "Advice", "svc.consultoria.t1": "Planning", "svc.consultoria.t2": "Budget", "svc.consultorios.h": "Systems for clinics", "svc.consultorios.p": "Appointments, medical records, prescriptions and patient follow-up, with role-based access.", "svc.consultorios.t0": "Medical records", "svc.consultorios.t1": "Prescriptions", "svc.consultorios.t2": "Appointments", "svc.correos.h": "Bulk email campaigns", "svc.correos.p": "Personalized campaigns from Excel, with templates and bounce handling.", "svc.correos.t0": "Templates", "svc.correos.t2": "Bounces", "svc.crm.h": "CRM for your sales", "svc.crm.p": "All your customers and leads in one place, with follow-ups, reminders and WhatsApp.", "svc.crm.t0": "Leads", "svc.crm.t1": "Follow-up", "svc.dominios.h": "Domains, SSL and business email", "svc.dominios.p": "Domain registration, security certificate (the padlock) and email addresses with your brand's name.", "svc.dominios.t0": "Domain", "svc.dominios.t2": "Email @yourbrand", "svc.escolar.h": "School management", "svc.escolar.p": "Enrollment, schedules, grades, requests and digital credentials for schools and universities.", "svc.escolar.t0": "Enrollment", "svc.escolar.t1": "Grades", "svc.escolar.t2": "Requests", "svc.firewall.h": "Firewalls and remote access", "svc.firewall.p": "Protection for your network and secure connections (VPN) to work from anywhere.", "svc.firewall.t2": "Access control", "svc.hosting.h": "Hosting for websites and systems", "svc.hosting.p": "Your website or system online on managed servers: fast, secure and with someone who answers.", "svc.hosting.t0": "Managed", "svc.hosting.t1": "Fast", "svc.hosting.t2": "Secure", "svc.informes.h": "Technical reports", "svc.informes.p": "Clear documentation of systems, networks and reviews, ready to hand to management or to your clients.", "svc.informes.t0": "Documentation", "svc.informes.t1": "Diagrams", "svc.informes.t2": "Manuals", "svc.inventario.h": "Inventory and warehouses", "svc.inventario.p": "Stock per warehouse, purchasing, batches with expiry dates, transfers and counts with a scanner or the camera.", "svc.inventario.t0": "Stock", "svc.inventario.t1": "Purchasing", "svc.inventario.t2": "Expiry dates", "svc.juegos.h": "Games and 3D experiences", "svc.juegos.p": "Live games for events and contests, 3D scenes on the web and video games in Godot 4.", "svc.juegos.t0": "Live events", "svc.juegos.t1": "Web 3D", "svc.lms.h": "Learning platforms", "svc.lms.p": "Setup and administration of Moodle and Canvas LMS: courses, users, grades and backups.", "svc.lms.t2": "Online courses", "svc.logo.h": "Logo and visual identity", "svc.logo.p": "Logo, colors and style so your brand looks just as good everywhere.", "svc.logo.t1": "Colors", "svc.logo.t2": "Style", "svc.maps.h": "Google Maps and business profile", "svc.maps.p": "Get found on Google with your address, opening hours, photos and reviews.", "svc.maps.t1": "Reviews", "svc.maps.t2": "Local business", "svc.menu.h": "Digital menu and orders", "svc.menu.p": "Your menu on your customers' phones through a QR code, easy to update and with online ordering.", "svc.menu.t0": "QR code", "svc.menu.t1": "Orders", "svc.menu.t2": "Your brand", "svc.migraciones.h": "Migrations", "svc.migraciones.p": "Moving to a new server, a new host or the cloud, planned so no data is lost.", "svc.migraciones.t0": "Planned", "svc.migraciones.t1": "No data loss", "svc.migraciones.t2": "Cloud", "svc.monitoreo.h": "Monitoring and maintenance", "svc.monitoreo.p": "Round-the-clock monitoring, security updates and an immediate alert if anything goes down.", "svc.monitoreo.t1": "Updates", "svc.monitoreo.t2": "Alerts", "svc.movil.h": "Apps for phones and tablets", "svc.movil.p": "Systems designed for phones first: your team and customers use them from the browser, anywhere.", "svc.movil.t0": "Phone", "svc.movil.t1": "Tablet", "svc.movil.t2": "Desktop", "svc.nfc.h": "NFC cards and tags", "svc.nfc.p": "Tap a phone and it opens your website, social profiles, WhatsApp or reviews.", "svc.nfc.t1": "Reviews", "svc.nfc.t2": "Social", "svc.odoo.p": "Setup and administration of Odoo for sales, inventory, intranet and your company's operations.", "svc.odoo.t2": "Users", "svc.pos.h": "Point of sale", "svc.pos.p": "Counter sales, tables and kitchen tickets, cash closings and daily reports for restaurants and shops.", "svc.pos.t0": "Tables", "svc.pos.t1": "Kitchen tickets", "svc.pos.t2": "Cash closing", "svc.redes-sociales.h": "Social media management", "svc.redes-sociales.p": "Content calendar and scheduled posts on Facebook, Instagram and TikTok.", "svc.redes-sociales.t0": "Calendar", "svc.redes-sociales.t1": "Scheduling", "svc.redes-sociales.t2": "Content", "svc.redes.h": "Networks for offices and schools", "svc.redes.p": "Design and installation of structured cabling, business Wi-Fi, switches and VLANs.", "svc.redes.t0": "Cabling", "svc.registros.h": "QR registration and attendance", "svc.registros.p": "Event sign-ups, passes and attendance tracking with QR codes, validated on the spot.", "svc.registros.t0": "Events", "svc.registros.t1": "QR passes", "svc.registros.t2": "Attendance", "svc.respaldos.h": "Backups and recovery", "svc.respaldos.p": "Automatic copies of your data and a tested plan to restore it if something goes wrong.", "svc.respaldos.t0": "Automatic", "svc.respaldos.t1": "Recovery", "svc.respaldos.t2": "Contingency plan", "svc.seguridad.h": "Security reviews", "svc.seguridad.p": "A review of your website, system or server, with a findings report and the fixes applied.", "svc.seguridad.t0": "Audit", "svc.seguridad.t1": "Report", "svc.seguridad.t2": "Fixes", "svc.servidores.h": "Servers and virtualization", "svc.servidores.p": "Setup and administration of Linux and Windows servers, virtual machines and containers.", "svc.sistemas.h": "Custom web systems", "svc.sistemas.p": "Software built around the way your business works: users, permissions, reports and dashboards.", "svc.sistemas.t0": "Dashboards", "svc.sistemas.t1": "Roles & permissions", "svc.sistemas.t2": "Reports", "svc.soporte.h": "Tech support", "svc.soporte.p": "Help desk, computers, printers and networks, remotely or on-site in Mexico City.", "svc.soporte.t0": "Remote", "svc.soporte.t1": "On-site", "svc.soporte.t2": "Help desk", "svc.tienda.h": "Online stores", "svc.tienda.p": "Catalog, cart and card payments, with every new order sent to your inbox.", "svc.tienda.t0": "Cart", "svc.tienda.t1": "Online payments", "svc.tienda.t2": "Orders", "svc.videos.h": "Social media videos", "svc.videos.p": "Promos, tutorials and video manuals, with captions and your brand identity.", "svc.videos.t2": "Captions", "svc.web.h": "Websites and landing pages", "svc.web.p": "Fast, mobile-ready and built to show up on Google. To present your business and win new customers.", "svc.web.t0": "Custom design", "svc.web.t2": "Forms", "svc.whatsapp.h": "WhatsApp bots", "svc.whatsapp.p": "They serve your customers 24/7: answer questions, collect their details and book appointments.", "svc.whatsapp.t1": "Bookings", "svc.whatsapp.t2": "Leads", "svc.wordpress.p": "Websites and blogs you can update yourself, always up to date and protected.", "svc.wordpress.t1": "Self-managed", "svc.wordpress.t2": "Up to date", "tecnologias.h2": "Tech stack", "tecnologias.lead": "Everything listed here has been used in production systems, not just in tutorials.", "why.0.h": "Everything in one place", "why.0.p": "Design, code, servers and support with one person in charge: nothing gets lost between vendors.", "why.1.h": "Tested before delivery", "why.1.p": "Every change is tested under real conditions before I call it done.", "why.2.h": "Security from day one", "why.2.p": "Certificates, permissions, backups and updates from the very first day.", "why.3.h": "Direct contact", "why.3.p": "You talk to the person who builds your project. I reply within one business day."};
+  const EN = {"also.0": "Applicant registration", "also.1": "QR attendance", "also.2": "Campus cafeteria", "also.3": "Graduation receipts", "also.4": "WordPress outreach portal", "also.5": "Bulk email from Excel", "also.h": "I've also built:", "brand.tag": "development · hosting · infrastructure", "cat.dev": "Development", "cat.host": "Hosting & servers", "cat.ia": "AI & automation", "cat.marca": "Brand & content", "cat.plat": "Platforms", "cat.red": "Networks & security", "cat.soporte": "Support", "cert.3": "Cybersecurity and ethical hacking", "cert.4": "B.S. in Computer Systems Engineering", "certs.h": "Education and certifications", "crm.c1": "New", "crm.c1.d0": "Flower shop", "crm.c1.d1": "Hardware store", "crm.c1.t1": "Website", "crm.c2": "Follow-up", "crm.c2.d0": "Dental clinic", "crm.c2.d1": "Gym", "crm.c2.t0": "Call today", "crm.c2.t1": "Email", "crm.c3": "Proposal", "crm.c3.d0": "Taco shop", "crm.c3.d1": "School", "crm.c3.t0": "Quote", "crm.c3.t1": "Meeting", "crm.c4": "Won", "crm.c4.d0": "Beauty salon", "crm.c4.d1": "Repair shop", "crm.c4.t0": "Closed", "crm.c4.t1": "Closed", "crm.caption": "This is what a sales pipeline looks like. The businesses and figures are examples.", "crm.f1": "Customers and leads with their full history", "crm.f2": "Sales pipeline by stage", "crm.f3": "Tasks, follow-ups and reminders", "crm.f4": "WhatsApp and email connected", "crm.f5": "Quotes and orders", "crm.f6": "Team reports and goals", "crm.f7": "Users with roles and permissions", "crm.f8": "From your computer or your phone", "crm.goal": "Monthly goal", "crm.h2": "Custom CRM", "crm.k1": "Active leads", "crm.k2": "In proposal", "crm.k3": "Won this month", "crm.lead": "Built around the way you sell, not the other way around: know where every customer stands, who is following up and how much you'll close this month.", "crm.mock": "Sample CRM: sales pipeline with leads by stage", "crm.mtitle": "Sales pipeline", "estado.demo": "Ready for your brand", "estado.dev": "In development", "estado.oss": "Open source", "estado.priv": "Private", "estado.prod": "In production", "estado.proto": "Prototype", "faq.0.a": "It depends on what you need. You get a written quote, no strings attached.", "faq.0.q": "How much does a project cost?", "faq.1.a": "A simple website can be ready in a few days; a custom system, in a few weeks. The dates go in writing in the proposal.", "faq.1.q": "How long does it take?", "faq.2.a": "Yes. We can start with a website or a single module and grow later, without redoing what already works.", "faq.2.q": "Can I start small?", "faq.3.a": "Yes: domain registration, hosting, security certificate, branded email, backups and monitoring.", "faq.3.q": "Do you also handle hosting and the domain?", "faq.4.a": "Yes. There are support plans for updates, improvements and help whenever you need it.", "faq.4.q": "Do you offer maintenance after launch?", "faq.5.a": "Yes. I work remotely with clients anywhere; in Mexico City, on-site as well.", "faq.5.q": "Do you work outside Mexico City?", "foot.legal": "Mexico City. No trackers, no cookies.", "foot.tag": "Development, hosting and infrastructure.", "foot.top": "Back to top", "hero.cta2": "See all 40 services", "hero.cta3": "See the CRM", "hero.h1": "I build software for businesses and make sure it keeps running.", "hero.kicker": "LRG · Mexico City · remote work too", "hero.lead": "Websites, custom systems, CRMs, online stores, point of sale and AI assistants. And everything behind them: hosting, domains, servers, networks and support. One person from start to finish.", "hero.s1": "systems built", "hero.s2": "users in production", "hero.s3": "years in production", "host.note": "Pricing depends on what you need: I'll send you a written quote.", "host.p1.for": "For your website or landing page", "host.p1.h": "Website", "host.p1.i0": "Fast, secure hosting", "host.p1.i1": "Domain and SSL certificate", "host.p1.i2": "Branded email", "host.p1.i3": "Automatic backups", "host.p2.for": "For systems, online stores and CRMs", "host.p2.h": "System", "host.p2.i0": "Managed database", "host.p2.i1": "24/7 monitoring", "host.p2.i2": "Security updates", "host.p2.i3": "Direct support", "host.p2.plus": "Everything in Website, plus:", "host.p3.for": "For companies and schools", "host.p3.h": "Managed server", "host.p3.i0": "Dedicated or virtual server", "host.p3.i1": "Network, firewall and VPN", "host.p3.i2": "Backups and a recovery plan", "host.p3.i3": "Priority support", "hosting.h2": "Hosting & servers", "hosting.lead": "I take care of the server, the domain, security and backups. You take care of your business.", "index.h": "Service index", "index.label": "Service areas", "meta.desc": "Websites, custom systems, CRMs, online stores, point of sale, AI assistants, hosting, servers and networks. One person from start to finish.", "meta.title": "LRG · Development, CRM, hosting and infrastructure", "nav.label": "Main", "nav.menu": "Menu", "nav.proceso": "Process", "nav.proyectos": "Projects", "nav.servicios": "Services", "nav.tecnologias": "Tech stack", "paso.0.h": "We talk", "paso.0.p": "You tell me what you need and I tell you honestly what makes sense.", "paso.1.h": "Proposal", "paso.1.p": "Scope, timeline and cost in writing, with no fine print.", "paso.2.h": "Build", "paso.2.p": "Progress you can see and try from the very beginning.", "paso.3.h": "Testing and launch", "paso.3.p": "I test it for real before delivery and launch it with your domain and security.", "paso.4.h": "Support", "paso.4.p": "I stay with you for maintenance, improvements and backups.", "preguntas.h2": "FAQ", "proceso.h2": "How I work", "proceso.lead": "A clear process, with progress you see from the start and dates in writing.", "proj.agent-desktop.p": "Two fixes with tests, merged into the project in PRs #800 and #803 with co-author credit.", "proj.asistente.h": "AI voice assistant", "proj.asistente.p": "Serves a university community, with Google sign-in and spoken answers.", "proj.bd.h": "Major database upgrade", "proj.bd.p": "Database engine upgrade for production systems, with every application verified and a technical report.", "proj.campos.h": "Clinical placements", "proj.campos.p": "Assignment of clinical sites for Medicine and Nursing: cycles, groups, GPA-based selection, swaps and reports.", "proj.clinico.h": "Clinical records and appointments", "proj.clinico.p": "Campus clinic: appointments, medical records, prescriptions and follow-up, with role-based access.", "proj.escolar.h": "University student management", "proj.escolar.p": "Enrollment, schedules, QR student ID, requests, grades and certificates for students and registrar staff. 2,000+ users.", "proj.evaluacion.h": "Educational assessment", "proj.evaluacion.p": "Authoring and review of exam questions, with teacher assignment, working sessions, minutes and logs.", "proj.juego.h": "Live quiz game", "proj.juego.p": "TV-show-style contest for events: big-screen board, keyboard operator, final round and QR registration.", "proj.negocios.h": "Business systems", "proj.negocios.p": "Point of sale for restaurants, inventory for distributors, and platforms for bookings, digital menus and repair shops, each business with its own brand.", "proj.pagos.h": "Websites with online payments", "proj.pagos.p": "Sales websites with a quote builder, cart, card payments, an AI assistant and order notifications.", "proj.simulador.h": "3D clinical simulator", "proj.simulador.p": "A 3D virtual patient with fictional clinical cases and instructor-led sessions.", "proj.socioemocional.h": "AI social-emotional platform", "proj.socioemocional.p": "Step-by-step student support with an AI companion, surveys and dashboards for teachers and schools.", "proj.suite.h": "Suite of 7 internal apps", "proj.suite.p": "Warehouse and procurement, help desk, tickets, equipment and A/V loans, and QR-based support.", "proj.tag.Bases de datos": "Databases", "proj.tag.IA": "AI", "proj.tag.Informe técnico": "Technical report", "proj.tag.Pagos en línea": "Online payments", "proj.tag.Tiempo real": "Real time", "proj.tag.Voz": "Voice", "proj.tramites.h": "Academic and administrative workflows", "proj.tramites.p": "Complete rewrite in TypeScript: grade records, social service, graduate programs, graduation and digital credentials.", "proj.videojuego.h": "Open-world video game", "proj.videojuego.p": "Set in Mexico with a PlayStation 1 look: low-res graphics, shaders and level design.", "proyectos.h2": "Projects", "proyectos.lead": "Most of it is private code, so each project is described by what it does rather than by its name.", "servicios.h2": "Services", "servicios.lead": "40 services in 7 areas. If what you need isn't listed, ask me: it can almost always be done.", "skip": "Skip to content", "stack.back": "Backend & APIs", "stack.c.3D en la web": "Web 3D", "stack.c.Herramientas de video": "Video tools", "stack.c.Pruebas en navegador": "Browser testing", "stack.c.Tareas programadas": "Scheduled jobs", "stack.c.Wi-Fi empresarial": "Business Wi-Fi", "stack.crea": "Creative", "stack.db": "Databases", "stack.flow": "Workflow", "stack.lang": "Languages", "stack.net": "Networks & security", "stack.plat": "Platforms", "stack.srv": "Servers & cloud", "svc.api.h": "APIs and integrations", "svc.api.p": "I connect your system with online payments, WhatsApp, email, Google and other services.", "svc.api.t0": "REST API", "svc.api.t1": "Payments", "svc.asistentes.h": "AI assistants", "svc.asistentes.p": "They answer with your own business information, in writing or by voice, at any hour.", "svc.asistentes.t1": "Voice", "svc.asistentes.t2": "Your data", "svc.automatizacion.h": "Process automation", "svc.automatizacion.p": "Reports, alerts and tasks that run on their own: less manual work and fewer mistakes.", "svc.automatizacion.t0": "Reports", "svc.automatizacion.t1": "Alerts", "svc.automatizacion.t2": "Scheduled tasks", "svc.bd.h": "Databases", "svc.bd.p": "Design, tuning, major upgrades and backups on PostgreSQL and MariaDB.", "svc.bd.t2": "Tuning", "svc.bibliotecas.h": "Libraries and digital repositories", "svc.bibliotecas.p": "Koha for library catalogs and DSpace for institutional repositories.", "svc.bibliotecas.t2": "Catalogs", "svc.citas.h": "Appointments and bookings", "svc.citas.p": "Online scheduling for clinics, barbershops, salons and repair shops, with reminders and calendar sync.", "svc.citas.t0": "Scheduling", "svc.citas.t1": "Reminders", "svc.consultoria.h": "Technology consulting", "svc.consultoria.p": "I help you choose the right solution before you invest, without selling you what you don't need.", "svc.consultoria.t0": "Advice", "svc.consultoria.t1": "Planning", "svc.consultoria.t2": "Budget", "svc.consultorios.h": "Systems for clinics", "svc.consultorios.p": "Appointments, medical records, prescriptions and patient follow-up, with role-based access.", "svc.consultorios.t0": "Medical records", "svc.consultorios.t1": "Prescriptions", "svc.consultorios.t2": "Appointments", "svc.correos.h": "Bulk email campaigns", "svc.correos.p": "Personalized campaigns from Excel, with templates and bounce handling.", "svc.correos.t0": "Templates", "svc.correos.t2": "Bounces", "svc.crm.h": "CRM for your sales", "svc.crm.p": "All your customers and leads in one place, with follow-ups, reminders and WhatsApp.", "svc.crm.t0": "Leads", "svc.crm.t1": "Follow-up", "svc.dominios.h": "Domains, SSL and business email", "svc.dominios.p": "Domain registration, security certificate (the padlock) and email addresses with your brand's name.", "svc.dominios.t0": "Domain", "svc.dominios.t2": "Email @yourbrand", "svc.escolar.h": "School management", "svc.escolar.p": "Enrollment, schedules, grades, requests and digital credentials for schools and universities.", "svc.escolar.t0": "Enrollment", "svc.escolar.t1": "Grades", "svc.escolar.t2": "Requests", "svc.firewall.h": "Firewalls and remote access", "svc.firewall.p": "Protection for your network and secure connections (VPN) to work from anywhere.", "svc.firewall.t2": "Access control", "svc.hosting.h": "Hosting for websites and systems", "svc.hosting.p": "Your website or system online on managed servers: fast, secure and with someone who answers.", "svc.hosting.t0": "Managed", "svc.hosting.t1": "Fast", "svc.hosting.t2": "Secure", "svc.informes.h": "Technical reports", "svc.informes.p": "Clear documentation of systems, networks and reviews, ready to hand to management or to your clients.", "svc.informes.t0": "Documentation", "svc.informes.t1": "Diagrams", "svc.informes.t2": "Manuals", "svc.inventario.h": "Inventory and warehouses", "svc.inventario.p": "Stock per warehouse, purchasing, batches with expiry dates, transfers and counts with a scanner or the camera.", "svc.inventario.t0": "Stock", "svc.inventario.t1": "Purchasing", "svc.inventario.t2": "Expiry dates", "svc.juegos.h": "Games and 3D experiences", "svc.juegos.p": "Live games for events and contests, 3D scenes on the web and video games in Godot 4.", "svc.juegos.t0": "Live events", "svc.juegos.t1": "Web 3D", "svc.lms.h": "Learning platforms", "svc.lms.p": "Setup and administration of Moodle and Canvas LMS: courses, users, grades and backups.", "svc.lms.t2": "Online courses", "svc.logo.h": "Logo and visual identity", "svc.logo.p": "Logo, colors and style so your brand looks just as good everywhere.", "svc.logo.t1": "Colors", "svc.logo.t2": "Style", "svc.maps.h": "Google Maps and business profile", "svc.maps.p": "Get found on Google with your address, opening hours, photos and reviews.", "svc.maps.t1": "Reviews", "svc.maps.t2": "Local business", "svc.menu.h": "Digital menu and orders", "svc.menu.p": "Your menu on your customers' phones through a QR code, easy to update and with online ordering.", "svc.menu.t0": "QR code", "svc.menu.t1": "Orders", "svc.menu.t2": "Your brand", "svc.migraciones.h": "Migrations", "svc.migraciones.p": "Moving to a new server, a new host or the cloud, planned so no data is lost.", "svc.migraciones.t0": "Planned", "svc.migraciones.t1": "No data loss", "svc.migraciones.t2": "Cloud", "svc.monitoreo.h": "Monitoring and maintenance", "svc.monitoreo.p": "Round-the-clock monitoring, security updates and an immediate alert if anything goes down.", "svc.monitoreo.t1": "Updates", "svc.monitoreo.t2": "Alerts", "svc.movil.h": "Apps for phones and tablets", "svc.movil.p": "Systems designed for phones first: your team and customers use them from the browser, anywhere.", "svc.movil.t0": "Phone", "svc.movil.t1": "Tablet", "svc.movil.t2": "Desktop", "svc.nfc.h": "NFC cards and tags", "svc.nfc.p": "Tap a phone and it opens your website, social profiles, WhatsApp or reviews.", "svc.nfc.t1": "Reviews", "svc.nfc.t2": "Social", "svc.odoo.p": "Setup and administration of Odoo for sales, inventory, intranet and your company's operations.", "svc.odoo.t2": "Users", "svc.pos.h": "Point of sale", "svc.pos.p": "Counter sales, tables and kitchen tickets, cash closings and daily reports for restaurants and shops.", "svc.pos.t0": "Tables", "svc.pos.t1": "Kitchen tickets", "svc.pos.t2": "Cash closing", "svc.redes-sociales.h": "Social media management", "svc.redes-sociales.p": "Content calendar and scheduled posts on Facebook, Instagram and TikTok.", "svc.redes-sociales.t0": "Calendar", "svc.redes-sociales.t1": "Scheduling", "svc.redes-sociales.t2": "Content", "svc.redes.h": "Networks for offices and schools", "svc.redes.p": "Design and installation of structured cabling, business Wi-Fi, switches and VLANs.", "svc.redes.t0": "Cabling", "svc.registros.h": "QR registration and attendance", "svc.registros.p": "Event sign-ups, passes and attendance tracking with QR codes, validated on the spot.", "svc.registros.t0": "Events", "svc.registros.t1": "QR passes", "svc.registros.t2": "Attendance", "svc.respaldos.h": "Backups and recovery", "svc.respaldos.p": "Automatic copies of your data and a tested plan to restore it if something goes wrong.", "svc.respaldos.t0": "Automatic", "svc.respaldos.t1": "Recovery", "svc.respaldos.t2": "Contingency plan", "svc.seguridad.h": "Security reviews", "svc.seguridad.p": "A review of your website, system or server, with a findings report and the fixes applied.", "svc.seguridad.t0": "Audit", "svc.seguridad.t1": "Report", "svc.seguridad.t2": "Fixes", "svc.servidores.h": "Servers and virtualization", "svc.servidores.p": "Setup and administration of Linux and Windows servers, virtual machines and containers.", "svc.sistemas.h": "Custom web systems", "svc.sistemas.p": "Software built around the way your business works: users, permissions, reports and dashboards.", "svc.sistemas.t0": "Dashboards", "svc.sistemas.t1": "Roles & permissions", "svc.sistemas.t2": "Reports", "svc.soporte.h": "Tech support", "svc.soporte.p": "Help desk, computers, printers and networks, remotely or on-site in Mexico City.", "svc.soporte.t0": "Remote", "svc.soporte.t1": "On-site", "svc.soporte.t2": "Help desk", "svc.tienda.h": "Online stores", "svc.tienda.p": "Catalog, cart and card payments, with every new order sent to your inbox.", "svc.tienda.t0": "Cart", "svc.tienda.t1": "Online payments", "svc.tienda.t2": "Orders", "svc.videos.h": "Social media videos", "svc.videos.p": "Promos, tutorials and video manuals, with captions and your brand identity.", "svc.videos.t2": "Captions", "svc.web.h": "Websites and landing pages", "svc.web.p": "Fast, mobile-ready and built to show up on Google. To present your business and win new customers.", "svc.web.t0": "Custom design", "svc.web.t2": "Forms", "svc.whatsapp.h": "WhatsApp bots", "svc.whatsapp.p": "They serve your customers 24/7: answer questions, collect their details and book appointments.", "svc.whatsapp.t1": "Bookings", "svc.whatsapp.t2": "Leads", "svc.wordpress.p": "Websites and blogs you can update yourself, always up to date and protected.", "svc.wordpress.t1": "Self-managed", "svc.wordpress.t2": "Up to date", "tecnologias.h2": "Tech stack", "tecnologias.lead": "Everything listed here has been used in production systems, not just in tutorials.", "why.0.h": "Everything in one place", "why.0.p": "Design, code, servers and support with one person in charge: nothing gets lost between vendors.", "why.1.h": "Tested before delivery", "why.1.p": "Every change is tested under real conditions before I call it done.", "why.2.h": "Security from day one", "why.2.p": "Certificates, permissions, backups and updates from the very first day.", "why.3.h": "Direct contact", "why.3.p": "You talk to the person who builds your project. I reply within one business day."};
   const UI = {
     es: {
-      copied: 'Correo copiado.',
-      copyFail: 'No se pudo copiar. Escribe a ',
-      sent: 'Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escribe a ',
-      subject: 'Proyecto',
-      fName: 'Nombre',
-      fEmail: 'Correo',
-      fService: 'Servicio',
       langCode: 'EN',
       langHint: ' (switch to English)',
       langAttr: 'en',
     },
     en: {
-      copied: 'Email copied.',
-      copyFail: "Couldn't copy it. Write to ",
-      sent: "Your email app opened with the message ready. If it didn't, write to ",
-      subject: 'Project',
-      fName: 'Name',
-      fEmail: 'Email',
-      fService: 'Service',
       langCode: 'ES',
       langHint: ' (cambiar a español)',
       langAttr: 'es',
     },
   };
-  const EMAIL = ['luisrosasgom', 'gmail.com'].join('@');
   const root = document.documentElement;
   const saved = {
     get() { try { return localStorage.getItem('lrg-lang'); } catch { return null; } },
@@ -1317,99 +1183,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   const initial = fromUrl === 'en' || fromUrl === 'es' ? fromUrl : saved.get();
   if (initial === 'en') applyLang('en');
   else layout(true);
-
-  /* ---------- Copiar el correo ---------- */
-  const copyBtn = document.getElementById('copy-email');
-  const copyStatus = document.getElementById('copy-status');
-  if (copyBtn && navigator.clipboard) {
-    copyBtn.hidden = false;
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(EMAIL);
-        copyStatus.textContent = UI[lang].copied;
-      } catch {
-        copyStatus.textContent = UI[lang].copyFail + EMAIL;
-      }
-    });
-  }
-
-  /* ---------- Formulario: errores sólo después de usar el campo ---------- */
-  const form = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
-  if (form) {
-    const linkError = (el, shown) => {
-      const errorId = el.dataset.error;
-      if (!errorId) return;
-      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
-      if (shown) ids.push(errorId);
-      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-      else el.removeAttribute('aria-describedby');
-    };
-    const announcer = document.createElement('div');
-    announcer.setAttribute('aria-live', 'polite');
-    announcer.className = 'visually-hidden';
-    document.body.append(announcer);
-    let announceTimer;
-    let announcedField;
-    const spokenText = (node) => {
-      const copy = node.cloneNode(true);
-      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
-      return copy.textContent.replace(/\s+/g, ' ').trim();
-    };
-    const announceError = (el) => {
-      const error = document.getElementById(el.dataset.error);
-      if (!error) return;
-      const label = el.labels && el.labels[0] ? `${spokenText(el.labels[0])}: ` : '';
-      clearTimeout(announceTimer);
-      announcer.textContent = '';
-      announcedField = el;
-      announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 500);
-    };
-    const flagged = new WeakSet();
-    const announced = new WeakSet();
-    const syncAria = (el, announce = false) => {
-      if (!el.matches || !el.matches('input, select, textarea')) return;
-      const invalid = el.matches(':user-invalid');
-      if (invalid) {
-        if (announce && !announced.has(el)) { announceError(el); announced.add(el); }
-        el.setAttribute('aria-invalid', 'true');
-        linkError(el, true);
-        flagged.add(el);
-      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
-        el.setAttribute('aria-invalid', 'false');
-        linkError(el, false);
-        flagged.delete(el);
-        announced.delete(el);
-        if (announcedField === el) { clearTimeout(announceTimer); announcer.textContent = ''; }
-      }
-    };
-    form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
-    form.addEventListener('blur', (e) => syncAria(e.target, true), true);
-    form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) syncAria(e.target); });
-    form.addEventListener('change', (e) => syncAria(e.target, true), true);
-    form.addEventListener('invalid', (e) => { announced.add(e.target); syncAria(e.target); }, true);
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ui = UI[lang];
-      const data = new FormData(form);
-      const sel = form.elements.servicio;
-      const service = sel && sel.value ? sel.selectedOptions[0].textContent.trim() : '';
-      const name = String(data.get('nombre') || '').trim();
-      const subject = `LRG · ${service || ui.subject} · ${name}`;
-      const body = `${ui.fName}: ${name}\n${ui.fEmail}: ${String(data.get('correo') || '').trim()}\n` +
-        `${ui.fService}: ${service || '—'}\n\n${String(data.get('mensaje') || '').trim()}`;
-      formStatus.textContent = ui.sent + EMAIL + '.';
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
-
-  /* ---------- Botones que eligen el servicio en el formulario ---------- */
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-servicio]');
-    if (a && form && form.elements.servicio) form.elements.servicio.value = a.dataset.servicio;
-  });
 
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
